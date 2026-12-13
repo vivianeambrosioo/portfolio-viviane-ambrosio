@@ -1,0 +1,8 @@
+(()=>{'use strict';
+const root='/portfolio-viviane-ambrosio/';
+function cleanAddress(){const path=location.pathname.endsWith('/index.html')?location.pathname.slice(0,-10):location.pathname;history.replaceState(history.state,'',path+location.search);}
+function followFragment(){const id=decodeURIComponent(location.hash.slice(1));if(!id){cleanAddress();return;}const target=document.getElementById(id);if(target)target.scrollIntoView({behavior:'instant',block:'start'});cleanAddress();}
+document.addEventListener('click',event=>{if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const link=event.target.closest('a[href]');if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;const url=new URL(link.href,document.baseURI);if(url.origin!==location.origin||url.pathname!==location.pathname||url.search!==location.search||!url.hash)return;const target=document.getElementById(decodeURIComponent(url.hash.slice(1)));if(!target)return;event.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(link.classList.contains('skip')){if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}cleanAddress();});
+if(document.readyState==='complete')followFragment();else addEventListener('load',followFragment,{once:true});
+addEventListener('hashchange',followFragment);
+})();

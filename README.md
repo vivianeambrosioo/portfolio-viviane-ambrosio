@@ -15,3 +15,8 @@ O formulário prepara uma mensagem no aplicativo de e-mail do visitante; não en
 
 ## Diverso
 Case acadêmico de Product Management (Coder House, 2024), adaptado do texto e das 15 imagens do Notion. Dados quantitativos e estimativas de mercado são identificados como históricos e não como resultados de lançamento. As telas do protótipo usam os arquivos exportados do Notion; o Figma está vinculado para consulta.
+
+## Endereços limpos
+Home na raiz do projeto, sem index.html. Cases e Sobre mim usam diretórios (por exemplo, /diverso/). Links antigos .html redirecionam para os novos. A navegação entre seções rola a página sem manter fragmentos na barra de endereço.
+
+Rotas geradas nativamente pelo GitHub Pages/Jekyll a partir dos arquivos page-*.html com permalink. Não adicionar .nojekyll, pois isso desativa a geração das rotas.
