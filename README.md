@@ -1,6 +1,6 @@
 # Portfólio · Viviane Ambrosio
 
-Site estático com início, sobre mim e quatro cases.
+Site estático com início, sobre mim e cinco cases.
 
 Endereço: https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/
 
@@ -12,3 +12,6 @@ Atualizações enviadas à branch main são publicadas pelo GitHub Pages. Os arq
 ## Contato e materiais
 
 O formulário prepara uma mensagem no aplicativo de e-mail do visitante; não envia automaticamente nem armazena dados. Os destinos e materiais foram fornecidos pela proprietária. Licenças das fontes acompanham os arquivos. Dados fictícios dos cases estão identificados no conteúdo. Não são incluídos briefing, backup ou vídeos de referência.
+
+## Diverso
+Case acadêmico de Product Management (Coder House, 2024), adaptado do texto e das 15 imagens do Notion. Dados quantitativos e estimativas de mercado são identificados como históricos e não como resultados de lançamento. As telas do protótipo usam os arquivos exportados do Notion; o Figma está vinculado para consulta.
