@@ -1,0 +1,1307 @@
+---
+layout: null
+permalink: /soma/
+---
+{% raw %}<!doctype html><html lang="pt-BR"><head><base href="/portfolio-viviane-ambrosio/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SOMA: case de UX/UI de um aplicativo conceitual de finanças pessoais. Pesquisa, benchmarking, fluxos, design system e telas mobile de Viviane Ambrosio."><title>SOMA · Viviane Ambrosio</title><style>
+@font-face{font-family:Syne;src:url(asset-imagens-fontes-syne.ttf);font-weight:400 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(asset-imagens-fontes-manrope.ttf);font-weight:200 800;font-display:swap}
+:root{
+ --sand:#F0EBE5;--blue:#2A428C;--pink:#FFBCF9;--sky:#C9E3FE;--lime:#E7FC93;--yellow:#F3ED43;--lavender:#B5A7FF;--pink-strong:#E950A0;
+ --ink:var(--blue);--secondary:#4D5877;--line:#2A428C33;--light-line:#F0EBE547;--glass:#F0EBE5ed;--glass-edge:#ffffffb3;--glass-shadow:#2A428C24;--reserve:#E1E9EF;--reserve-line:#2A428C57;
+ --font-heading:Syne,Arial,sans-serif;--font-body:Manrope,Arial,sans-serif;
+ --h1:clamp(2.5rem,4.45vw,4rem);--h2:clamp(1.875rem,2.8vw,2.5rem);--h3:1.5rem;--body:1.125rem;--control:1rem;--label:.875rem;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+ --section:var(--s9);--gutter:var(--s8);--radius:24px;--pill:999px;--width:1200px;--dock-bottom:24px;
+ --curve:cubic-bezier(.22,1,.36,1);--time:200ms;--press:160ms;--z-nav:10;--z-skip:20;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--s5)}body{margin:0;background:var(--sand);color:var(--ink);font:400 var(--body)/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--pink);color:var(--blue)}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--font-heading);font-weight:700;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}h1{font-size:var(--h1)}h2{font-size:var(--h2)}h3{font-size:var(--h3);font-weight:600;line-height:1.3;letter-spacing:-.02em}p{text-wrap:pretty}a{color:inherit;text-underline-offset:.25em}button,a{-webkit-tap-highlight-color:transparent}button{font:600 var(--control)/1.4 var(--font-body);color:inherit}button:enabled,a{cursor:pointer}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.contact :focus-visible{outline-color:var(--pink)}.wrap{width:min(var(--width),calc(100% - var(--gutter)*2));margin-inline:auto}.skip{position:fixed;top:var(--s4);left:var(--s4);padding:var(--s3) var(--s5);border-radius:var(--pill);background:var(--blue);color:var(--sand);z-index:var(--z-skip);transform:translateY(-200%)}.skip:focus{transform:translateY(0)}
+.preview-strip{display:flex;justify-content:center;align-items:center;gap:var(--s3);padding:var(--s2) var(--s5);border-bottom:1px solid var(--line);font-size:var(--label);color:var(--secondary);text-align:center}.preview-strip strong{font-weight:600;color:var(--blue)}
+.hero{position:relative;isolation:isolate;min-height:720px;min-height:min(820px,100dvh);background:var(--sky);display:flex;flex-direction:column;overflow:hidden}
+.hero-reserve{position:absolute;inset:0;z-index:-1;background:var(--sky)}
+.masthead{padding-block:var(--s6);display:flex;align-items:center;justify-content:space-between;gap:var(--s5)}
+.wordmark{font:700 var(--h3)/.85 var(--font-heading);letter-spacing:-.055em;text-decoration:none;display:block;padding-block:var(--s2)}.wordmark span{display:block}.masthead-note{font-size:var(--label);color:var(--secondary);max-width:220px;text-align:right}
+.hero-main{display:grid;grid-template-columns:8fr 4fr;align-items:center;flex:1;padding-block:var(--s8);gap:var(--s6)}.hero-copy{display:grid;gap:var(--s5);max-width:760px}.hero-copy p{max-width:590px}.hero-title{max-width:760px}.hero-title span{display:block}
+.hero-caption{display:flex;justify-content:space-between;gap:var(--s5);padding-block:var(--s5);border-top:1px solid var(--reserve-line);font-size:var(--label);color:var(--secondary)}
+.image-label{border:1px dashed var(--reserve-line);padding:var(--s5);max-width:260px;justify-self:end;font-size:var(--label);line-height:1.6}.image-label b{font-weight:600;display:block;color:var(--blue);margin-bottom:var(--s2)}
+.projects{padding-block:var(--section)}.section-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:var(--s8);margin-bottom:var(--s8)}.section-heading p{color:var(--secondary);max-width:480px}.section-heading h2 span{display:block}
+.folders{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s6);row-gap:var(--s8)}
+.folder{--folder:var(--blue);--folder-ink:var(--sand);color:var(--folder-ink);position:relative;padding-top:var(--s6);transition:transform var(--time) var(--curve);min-width:0}
+.folder:nth-child(2),.folder:nth-child(3){--folder:var(--pink);--folder-ink:var(--blue)}
+.folder-body{background:var(--folder);border-radius:0 var(--radius) var(--radius) var(--radius);padding:var(--s6);display:grid;gap:var(--s5)}
+.folder-tab{position:absolute;top:0;left:0;height:var(--s7);width:42%;background:var(--folder);border-radius:var(--radius) var(--radius) 0 0;display:flex;align-items:center;padding-inline:var(--s6);font-size:var(--label);font-weight:500}
+.project-title{font-family:var(--font-heading);font-weight:700;font-size:var(--h3)}.project-meta{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}.project-number{font-size:var(--label);border:1px solid currentColor;border-radius:var(--pill);padding:var(--s1) var(--s3)}
+.screen-reserve{aspect-ratio:16/10;display:grid;place-content:center;gap:var(--s2);text-align:center;background:var(--reserve);color:var(--secondary);border-radius:var(--radius);padding:var(--s5);border:1px dashed var(--reserve-line);font-size:var(--label)}.screen-reserve b{color:var(--blue);font-size:var(--control);font-weight:600}.screen-reserve span{max-width:300px}
+.project-details{font-size:var(--control);min-height:52px}.tag-row{display:flex;gap:var(--s2);flex-wrap:wrap}.tag{font-size:var(--label);border:1px solid currentColor;border-radius:var(--pill);padding:var(--s1) var(--s3)}
+.folder-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}.folder-foot>span{font-size:var(--label)}.text-button{border:0;background:transparent;padding:var(--s3) 0;min-height:44px;display:inline-flex;align-items:center;gap:var(--s2);text-decoration:underline;text-underline-offset:var(--s1)}.text-button svg{width:20px;height:20px}.text-button:disabled{opacity:.65}
+.all-projects{display:flex;align-items:center;justify-content:center;gap:var(--s5);margin-top:var(--s7);flex-wrap:wrap}.outline-button{border:1px solid currentColor;border-radius:var(--pill);min-height:52px;padding:var(--s3) var(--s5);background:transparent}.outline-button:disabled{opacity:.6}.production-note{font-size:var(--label);color:var(--secondary)}
+.skills{padding-bottom:var(--section)}.skills-layout{display:grid;grid-template-columns:4fr 8fr;gap:var(--s8)}.skills h2{max-width:300px}.skill-list{border-top:1px solid var(--line)}.skill{padding-block:var(--s6);border-bottom:1px solid var(--line);display:grid;gap:var(--s3)}.skill:first-child{padding-top:var(--s6)}.skill p{color:var(--secondary);max-width:690px}.skill-title{display:flex;align-items:center;gap:var(--s4)}.skill-dot{width:12px;height:12px;background:var(--blue);border-radius:50%;flex-shrink:0}.skill:nth-child(2) .skill-dot{background:var(--pink-strong)}.skill:nth-child(3) .skill-dot{background:var(--lavender)}.skill:nth-child(4) .skill-dot{background:var(--blue)}
+.contact{background:var(--blue);color:var(--sand);padding-top:var(--section);padding-bottom:calc(var(--s9) + var(--s8));position:relative}.contact-main{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);align-items:start}.contact-main h2{max-width:420px}.contact-copy{display:grid;gap:var(--s5);max-width:470px}.contact-action{display:grid;gap:var(--s3);justify-items:start}.email-button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s5);background:var(--pink);color:var(--blue);border:0;border-radius:var(--pill);padding:var(--s4) var(--s6);min-height:56px}.email-button svg{width:24px;height:24px}.email-button:disabled{opacity:.7}.contact .production-note{color:var(--sand)}
+.footer{margin-top:var(--s9);padding-top:var(--s6);border-top:1px solid var(--light-line);display:grid;gap:var(--s6)}.footer-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s6)}.footer-name{font:700 var(--h3)/1.1 var(--font-heading);color:var(--pink)}.footer-links{display:flex;gap:var(--s5);flex-wrap:wrap;align-items:center;font-size:var(--control)}.footer-links a,.footer-links button{min-height:44px;display:inline-flex;align-items:center;padding-block:var(--s3)}.footer-links button{border:0;background:transparent;padding-inline:0;text-decoration:underline;text-underline-offset:var(--s1);font-weight:500}.footer-links button:disabled{opacity:.65}.footer-bottom{font-size:var(--label);display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap}
+.dock{position:fixed;left:50%;bottom:var(--dock-bottom);transform:translateX(-50%);z-index:var(--z-nav);background:var(--glass);border:1px solid var(--glass-edge);border-radius:var(--radius);box-shadow:0 8px 32px var(--glass-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:var(--s3);display:flex;gap:var(--s2);max-width:calc(100% - var(--s5)*2)}
+.dock a{position:relative;display:grid;justify-items:center;gap:var(--s2);padding:var(--s2) var(--s3);min-width:76px;text-decoration:none;font-size:var(--label);line-height:1.2;border-radius:var(--radius);transition:transform var(--time) var(--curve)}.dock a[aria-current="location"]::after{content:"";position:absolute;bottom:0;width:20px;height:3px;border-radius:var(--pill);background:var(--blue)}
+.dock-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sky);box-shadow:inset 0 1px 2px var(--glass-edge),0 2px 5px var(--glass-shadow)}.dock-icon svg{width:24px;height:24px}.dock a:nth-child(2) .dock-icon{background:var(--sky)}.dock a:nth-child(3) .dock-icon{background:var(--yellow)}.dock a:nth-child(4) .dock-icon{background:var(--pink)}
+.layout-notes{background:var(--sand);color:var(--secondary);padding-block:var(--s5);font-size:var(--label);border-top:1px solid var(--line);padding-bottom:calc(var(--s9) + var(--s6))}.layout-notes summary{cursor:pointer;min-height:44px;display:list-item;padding-block:var(--s3);font-weight:600;color:var(--blue)}.layout-notes ul{padding-left:var(--s5);max-width:850px}.layout-notes li+li{margin-top:var(--s2)}
+@media(hover:hover){.dock a:hover{transform:translateY(-2px)}.folder:hover{transform:translateY(-2px)}a:hover{text-decoration-thickness:2px}}
+.folder:focus-visible{transform:translateY(-2px)}button:enabled:active,.dock a:active{transform:scale(.97);transition-duration:var(--press)}
+@media(min-width:1600px){.hero{min-height:800px}}
+@media(max-width:900px){:root{--gutter:var(--s6)}.hero-main{grid-template-columns:1fr;gap:var(--s7);padding-block:var(--s7)}.image-label{justify-self:start;max-width:none;padding:var(--s4)}.folders{gap:var(--s6)}.folder-body{padding:var(--s5)}.folder-tab{padding-inline:var(--s5)}.section-heading,.skills-layout{gap:var(--s6)}.contact-main{gap:var(--s6)}}
+@media(max-width:650px){:root{--gutter:var(--s5);--section:var(--s8);--body:1rem;--h3:1.375rem;--dock-bottom:12px}.preview-strip{font-size:var(--label);display:block}.preview-strip span{display:none}.hero{min-height:780px;min-height:calc(100svh - 40px)}.masthead{padding-block:var(--s5)}.masthead-note{max-width:120px}.hero-main{padding-block:var(--s7);align-content:start;gap:var(--s7)}.hero-copy{gap:var(--s5)}.hero-title span{display:inline}.hero-title{max-width:460px}.hero-caption{padding-block:var(--s4)}.hero-caption span:last-child{display:none}.image-label{font-size:var(--label)}.section-heading{grid-template-columns:1fr;gap:var(--s5);margin-bottom:var(--s7)}.folders{grid-template-columns:1fr;gap:var(--s7)}.folder-body{padding:var(--s5)}.folder-tab{width:48%}.skills-layout,.contact-main{grid-template-columns:1fr;gap:var(--s7)}.skills h2{max-width:none}.skill{padding-block:var(--s5)}.contact-main h2{max-width:320px}.footer{margin-top:var(--s8)}.footer-top{align-items:start;flex-direction:column;gap:var(--s5)}.footer-links{gap:var(--s5)}.dock{gap:var(--s1);padding:var(--s2);max-width:calc(100% - var(--s5))}.dock a{min-width:60px;padding:var(--s2);gap:var(--s1)}.dock-icon{width:36px;height:36px}.contact{padding-bottom:var(--s9)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.folder:hover,.folder:focus-visible,.dock a:hover,.dock a:active{transform:none}}
+
+h1,h2,h3,p,.tag,.folder-tab{overflow-wrap:break-word;min-width:0}
+.hero-copy,.hero-main>* ,.section-heading>*,.contact-main>*,.skills-layout>*{min-width:0}
+.dock{width:min(400px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));bottom:max(var(--dock-bottom),env(safe-area-inset-bottom))}
+.dock a{min-width:0;overflow-wrap:anywhere}.project-meta{flex-wrap:wrap}
+.folder-body{grid-template-columns:minmax(0,1fr)}.folder-body>*{min-width:0;max-width:100%}.screen-reserve{width:100%;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}.screen-reserve span{max-width:100%}.folder-foot{flex-wrap:wrap}.skill-title{align-items:flex-start}
+@media(max-width:350px){.folder-body{padding:var(--s4)}.folder-tab{padding-inline:var(--s4)}.folder-foot{flex-wrap:wrap}.screen-reserve{padding:var(--s4)}.masthead{align-items:start}.masthead-note{max-width:100px}}
+
+.selected-word{display:inline-block!important;position:relative;border:2px solid #32b8f2;line-height:1.05;padding-inline:var(--s1);margin-inline:-6px;transform:rotate(-2deg)}
+.handle{position:absolute;width:9px;height:9px;background:#fff;border:2px solid #32b8f2;box-shadow:none}
+.h-tl{top:-5px;left:-5px}.h-tr{top:-5px;right:-5px}.h-bl{bottom:-5px;left:-5px}.h-br{bottom:-5px;right:-5px}
+/* Marca e atalhos profissionais do rodapé. */
+.contact .footer-reference{margin-top:96px;padding:24px 28px;border-top:1px solid #2A428C26;background:var(--sand);color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:16px}
+.footer-reference .footer-brand{display:block;flex:0 0 auto;margin:0;padding:0;background:none;border-radius:0;width:clamp(110px,9vw,132px);min-height:44px;align-content:center;text-decoration:none}
+.footer-reference .footer-brand img{display:block;width:100%;height:auto;aspect-ratio:1060/353;object-fit:contain}
+.footer-socials{display:flex;align-items:center;gap:24px}
+.footer-social{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:64px;border:0;padding:0;background:transparent;color:var(--blue);font:400 14px/1.3 var(--font-body);text-decoration:none;--social-x:0px;--social-y:0px}
+.footer-circle{position:relative;isolation:isolate;display:grid;place-items:center;width:60px;height:60px;overflow:hidden;border:1px solid #2A428C66;border-radius:50%;background:#ffffff66;transform:translate(var(--social-x),var(--social-y));transition:transform 260ms var(--curve),color 180ms ease,border-color 180ms ease}
+.footer-circle::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--blue);transform:translateY(105%);transition:transform 280ms var(--curve);z-index:-1}
+.footer-circle svg{width:25px;height:25px;transition:transform 280ms var(--curve)}
+.footer-social-label{color:var(--blue);font-size:14px;line-height:1.3}
+.footer-social:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:8px}
+.footer-social:focus-visible .footer-circle{color:var(--sand);border-color:var(--blue)}.footer-social:focus-visible .footer-circle::before{transform:translateY(0)}
+.footer-social:disabled{cursor:not-allowed;opacity:.5}
+@media(hover:hover) and (pointer:fine){.footer-social:not(:disabled):hover .footer-circle{color:var(--sand);border-color:var(--blue)}.footer-social:not(:disabled):hover .footer-circle::before{transform:translateY(0)}.footer-social:not(:disabled):hover .footer-circle svg{transform:rotate(-8deg) scale(1.08)}}
+@media(max-width:650px){.contact .footer-reference{margin-top:64px;padding:24px 16px;gap:24px;flex-wrap:wrap}.footer-reference .footer-brand{width:110px}.footer-socials{gap:14px}.footer-social{min-width:52px}.footer-circle{width:48px;height:48px}.footer-circle svg{width:22px;height:22px}}
+@media(max-width:420px){.contact .footer-reference{justify-content:center}.footer-reference .footer-brand{margin-right:auto}.footer-socials{width:100%;justify-content:space-between;gap:16px}}
+@media(prefers-reduced-motion:reduce){.footer-circle,.footer-circle svg,.footer-circle::before{transition:none!important}.footer-circle{transform:none!important}.footer-social:not(:disabled):hover .footer-circle svg{transform:none}}
+@media(forced-colors:active){.contact .footer-reference,.footer-circle{background:Canvas;color:CanvasText;border-color:CanvasText}.footer-social,.footer-social-label{color:LinkText}.footer-circle::before{display:none}.footer-social:focus-visible{outline-color:Highlight}}
+.email-button{font:600 16px/1.4 var(--font-body);text-decoration:none}
+.contact .footer-reference{width:calc(100vw - 48px);margin-left:calc((100% - 100vw)/2 + 24px);padding-inline:8px;border-radius:0}
+@media(max-width:650px){.contact .footer-reference{width:calc(100vw - 32px);margin-left:calc((100% - 100vw)/2 + 16px);padding-inline:16px}}
+/* Rodapé sem faixa: atalhos acima, à esquerda; nomes revelados na interação. */
+.contact{padding-top:64px}
+.contact .footer-reference{margin-top:0;padding-top:0;padding-bottom:0;background:transparent;border:0;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:72px}
+.footer-reference .footer-socials{order:-1;justify-content:flex-start;gap:24px;width:auto;padding-bottom:24px}
+.footer-reference .footer-brand{margin:0}.footer-reference .footer-brand img{filter:brightness(0) invert(1)}
+.footer-reference .footer-social{position:relative;color:var(--sand);gap:0}
+.footer-reference .footer-circle{color:var(--sand);background:#ffffff12;border-color:#F0EBE580}
+.footer-reference .footer-circle::before{background:var(--sand)}
+.footer-reference .footer-social-label{position:absolute;top:calc(100% + 10px);left:50%;z-index:2;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--sand);color:var(--blue);font-size:14px;box-shadow:0 4px 12px #10203526;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-4px);transition:opacity 180ms ease,transform 180ms var(--curve),visibility 0s linear 180ms}
+.footer-reference .footer-social:focus-visible{outline-color:var(--sand)}
+.footer-reference .footer-social:focus-visible .footer-circle{color:var(--blue);border-color:var(--sand)}
+.footer-reference .footer-social:focus-visible .footer-social-label{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+@media(hover:hover) and (pointer:fine){.footer-reference .footer-social:hover .footer-circle{color:var(--blue);border-color:var(--sand)}.footer-reference .footer-social:hover .footer-social-label{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}}
+@media(hover:none){.footer-reference .footer-social-label{opacity:1;visibility:visible;transform:translate(-50%,0)}.footer-reference .footer-socials{padding-bottom:36px}}
+@media(max-width:650px){.contact .footer-reference{align-items:flex-start;gap:56px}.footer-reference .footer-socials{width:auto;justify-content:flex-start;gap:24px}}
+@media(prefers-reduced-motion:reduce){.footer-social-label{transition:none!important}}
+@media(forced-colors:active){.footer-reference .footer-circle{color:LinkText;border-color:LinkText;background:Canvas}.footer-reference .footer-brand img{filter:none}.footer-reference .footer-social-label{background:Canvas;color:CanvasText}}
+/* Referência em vídeo: círculos claros e nomes acima. */
+.footer-reference .footer-socials{position:relative;isolation:isolate;gap:20px;padding-block:28px 0}
+.footer-reference .footer-social{min-width:64px}
+.footer-reference .footer-circle{width:64px;height:64px;color:var(--blue);background:var(--sand);border:1px solid #ffffffb3;transform:none;overflow:visible;transition:transform 320ms cubic-bezier(.2,.8,.2,1),box-shadow 240ms ease;transform-origin:50% 100%}
+.footer-reference .footer-circle::before{display:none}
+.footer-reference .footer-circle svg{width:28px;height:28px;transform:none;transition:none}
+.footer-reference .footer-social-label{top:auto;bottom:calc(100% + 14px);padding:0;background:transparent;color:var(--sand);font-size:16px;box-shadow:none;border-radius:0;transform:translate(-50%,6px)}
+.footer-reference .footer-social:focus-visible{outline-color:var(--sand);border-radius:50%}
+.footer-reference .footer-social:focus-visible .footer-circle{transform:scale(1.18);box-shadow:0 6px 20px #07194b1a}
+.footer-reference .footer-social:focus-visible .footer-social-label{transform:translate(-50%,0)}
+
+
+
+
+
+@media(hover:hover) and (pointer:fine){.footer-reference .footer-social:hover .footer-circle{color:var(--blue);transform:scale(1.22);box-shadow:0 6px 20px #07194b1a}.footer-reference .footer-social:hover .footer-circle svg{transform:none}.footer-reference .footer-social:hover .footer-social-label{transform:translate(-50%,0)}}
+@media(max-width:650px){.footer-reference .footer-socials{gap:20px}.footer-reference .footer-social{min-width:56px}.footer-reference .footer-circle{width:56px;height:56px}.footer-reference .footer-circle svg{width:25px;height:25px}}
+@media(hover:none){.footer-reference .footer-socials{padding-block:0 36px}.footer-reference .footer-social-label{top:calc(100% + 10px);bottom:auto;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.footer-reference .footer-circle,.footer-reference .footer-social:hover .footer-circle,.footer-reference .footer-social:focus-visible .footer-circle{transform:none;transition:none}}
+@media(forced-colors:active){.footer-reference .footer-circle{background:Canvas;color:LinkText;border-color:LinkText}.footer-reference .footer-social-label{color:LinkText}}
+
+/* Encerramento: campo floral sobre o azul da identidade. */
+.contact{padding-top:24px;padding-bottom:48px;overflow:clip}
+.contact-scene{position:relative;isolation:isolate;width:calc(100vw - 48px);margin-left:calc((100% - 100vw)/2 + 24px);min-height:0;height:clamp(440px,70svh,600px);border:1px solid #ffffff38;border-radius:28px;overflow:hidden;background:var(--blue)}
+.contact-meadow{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.contact-scene-top{padding:28px;display:flex;align-items:flex-start}
+.contact-chat{display:inline-flex;align-items:center;justify-content:center;gap:24px;background:var(--sand);color:var(--blue);border:1px solid #ffffffb3;border-radius:14px;padding:16px 24px;min-height:60px;font:600 18px/1.3 var(--font-body);transition:transform 240ms var(--curve),background 240ms ease;box-shadow:0 4px 18px #11245114}
+.contact-chat svg{width:22px;height:22px;transition:transform 240ms var(--curve)}
+.contact-title-stage{position:absolute;left:5%;bottom:13%;width:min(850px,86%);padding:45px 0}
+.contact-title{font:700 clamp(48px,6.7vw,104px)/1.05 var(--font-heading);letter-spacing:-.045em;color:white;text-shadow:0 2px 20px #08172b38;max-width:none!important;text-wrap:initial}
+.contact-title .selected-word{margin:0 4px 0 0;border-color:#8cddff}
+.contact-cursor{position:absolute;width:38px;height:38px;filter:drop-shadow(0 2px 2px #10203540);pointer-events:none}
+.contact-cursor>svg{display:block;width:100%;height:100%}
+.contact-cursor>span{position:absolute;left:26px;top:29px;padding:5px 10px;border-radius:4px;color:var(--blue);font:600 14px/1.2 var(--font-body);white-space:nowrap;text-shadow:none}
+.contact-cursor-ideas{left:45%;top:2px;color:var(--pink);transform:rotate(7deg)}.contact-cursor-ideas>span{background:var(--pink)}
+.contact-cursor-collab{left:68%;bottom:8px;color:var(--lime);transform:rotate(-7deg)}.contact-cursor-collab>span{background:var(--lime)}
+.contact-sticker{position:absolute;display:grid;place-items:center;width:66px;height:70px;color:var(--blue);filter:drop-shadow(0 3px 3px #10203540);pointer-events:none;background:center/contain no-repeat}
+.contact-sticker>svg{width:31px;height:31px;transform:translateY(3px)}
+.contact-sticker-spark{left:-24px;top:-18px;background-image:url('asset-imagens-circulo-lilas.svg');transform:rotate(-14deg)}
+.contact-sticker-heart{right:5%;top:42%;background-image:url('asset-imagens-circulo-rosa.svg');transform:rotate(12deg)}
+.contact-nojs{position:absolute;top:110px;left:28px;font-size:16px}
+.contact .footer-reference{margin-top:56px;gap:40px}.contact .footer-reference .footer-brand{margin-top:12px}
+@media(hover:hover) and (pointer:fine){.contact-chat:hover{background:var(--pink);transform:translateY(-3px)}.contact-chat:hover svg{transform:translate(3px,-3px)}}
+.contact-dialog{position:fixed;inset:0;width:min(512px,calc(100% - 24px));max-width:512px;max-height:calc(100dvh - 20px);margin:auto;padding:0;border:1px solid #ffffffb3;border-radius:24px;background:var(--sand);color:var(--blue);box-shadow:0 32px 120px #07132e4d;font:400 16px/1.4 var(--font-body);overflow:auto;overscroll-behavior:contain}
+.contact-dialog::backdrop{background:#081020a8;backdrop-filter:blur(7px)}
+.contact-dialog[open]{animation:contact-window-in 240ms ease-out}
+.contact-window-bar{display:flex;align-items:center;gap:12px;padding:3px 14px;background:#ffffff50;border-bottom:1px solid #2a428c16}
+.contact-window-dots{display:flex;gap:6px}.contact-window-dots i{width:10px;height:10px;border-radius:50%;background:var(--pink-strong)}.contact-window-dots i:nth-child(2){background:var(--lavender)}.contact-window-dots i:nth-child(3){background:var(--lime)}
+.contact-window-address{flex:1;border-radius:7px;padding:4px 12px;background:#2a428c09;font-size:14px;color:#2a428cb3}
+.contact-close{display:grid;place-items:center;width:40px;height:40px;min-width:40px;padding:8px;border:0;background:transparent;border-radius:50%;color:var(--blue)}.contact-close svg{width:22px;height:22px}.contact-close:hover{background:#2a428c10}
+.contact-dialog-body{padding:14px 24px 16px}
+.contact-dialog-body h2{font:700 25px/1.15 var(--font-heading);letter-spacing:-.035em}
+.contact-dialog-body>p{margin-top:5px;color:#233971;font-size:15px}
+
+.contact-dialog-info{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ column-gap:10px;
+ align-items:center;
+ margin-top:8px;
+ padding-bottom:8px;
+ border-bottom:1px solid #2a428c26;
+}
+.contact-email-label{grid-column:1/-1;font-size:13px;font-weight:600}
+.contact-email-row{position:relative;min-width:0}
+.contact-copy-email{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ max-width:100%;
+ min-height:44px;
+ padding:0;
+ border:0;
+ border-radius:6px;
+ background:transparent;
+ color:var(--blue);
+ text-align:left;
+ font:600 clamp(12px,3.45vw,15px)/1.35 var(--font-body);
+}
+.contact-email-address{overflow-wrap:anywhere;user-select:text}
+.contact-copy-email svg{flex:none;width:16px;height:16px}
+.contact-copy-icon{opacity:0;transition:opacity 160ms ease}
+.contact-copy-email:hover .contact-copy-icon,.contact-copy-email:focus-visible .contact-copy-icon{opacity:1}
+.contact-copy-check,.contact-copy-email[data-copied="true"] .contact-copy-icon{display:none}
+.contact-copy-email[data-copied="true"] .contact-copy-check{display:block}
+.contact-copy-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.contact-copy-status.is-copy-error{z-index:1;bottom:100%;left:0;width:max-content;max-width:100%;height:auto;padding:6px 8px;overflow:visible;clip-path:none;white-space:normal;border-radius:6px;background:var(--blue);color:white;font-size:12px}
+.contact-linkedin{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.contact-linkedin-circle{display:grid;place-items:center;width:40px;height:40px;border:1px solid #2a428c40;border-radius:50%;background:#fff;color:var(--blue);transition:transform 240ms var(--curve)}
+.contact-linkedin-circle svg{width:21px;height:21px}
+.contact-linkedin:hover .contact-linkedin-circle{transform:scale(1.1)}
+
+.contact-form{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:10px}
+.contact-field{display:grid;gap:3px;min-width:0}
+.contact-form label{font-size:14px;font-weight:600;line-height:1.25}
+.contact-form input,.contact-form textarea{width:100%;min-width:0;border:1px solid #2a428c3d;border-radius:8px;background:#ffffff80;color:var(--blue);font:400 16px/1.35 var(--font-body);padding:8px 10px}
+.contact-form input{height:44px}
+.contact-form textarea{resize:none;min-height:64px}
+.contact-form textarea::placeholder{color:#58658b;opacity:1}
+.contact-form-note{font-size:13px;color:#233971}
+.contact-send{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;min-height:44px;padding:8px 16px;border:1px solid var(--blue);border-radius:10px;background:var(--blue);color:var(--sand);font:600 16px/1.4 var(--font-body)}
+.contact-send:hover{background:#1d3170}
+
+@media(max-width:650px){
+ .contact-dialog-body{padding:14px 16px 16px}
+ .contact-dialog-body h2{font-size:23px}
+ .contact-dialog-body>p{font-size:14px}
+}
+@media(hover:none){.contact-copy-icon{opacity:1}}
+@media(max-height:520px) and (min-width:560px){
+ .contact-dialog{width:min(650px,calc(100% - 20px));max-width:650px}
+ .contact-dialog-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:20px;align-content:start;padding-block:12px}
+ .contact-dialog-body>h2,.contact-dialog-body>p,.contact-dialog-info{grid-column:1}
+ .contact-dialog-info{align-self:start;border:0}
+ .contact-form{grid-column:2;grid-row:1/span 3;gap:5px;margin-top:0}
+ .contact-form input{height:40px}
+ .contact-form textarea{min-height:52px;padding-block:5px;line-height:1.25}
+}
+.contact-dialog :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@keyframes contact-window-in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:900px){.contact-title-stage{width:88%;left:6%}.contact-sticker-heart{right:0;top:38%}.contact-cursor-collab{left:65%}}
+@media(max-width:650px){.contact{padding-top:16px;padding-bottom:32px}.contact-scene{width:calc(100vw - 32px);margin-left:calc((100% - 100vw)/2 + 16px);min-height:0;height:clamp(380px,52svh,460px);border-radius:22px}.contact-scene-top{padding:20px}.contact-chat{padding:14px 18px;gap:20px;font-size:16px;min-height:54px}.contact-meadow{height:76%;object-position:52% bottom}.contact-title-stage{left:7%;bottom:15%;width:86%;padding-block:42px}.contact-title{font-size:clamp(36px,8.9vw,58px);line-height:1.1;letter-spacing:-.045em}.contact-cursor{width:28px;height:28px}.contact-cursor>span{font-size:12px;left:19px;top:22px;padding:4px 7px}.contact-cursor-ideas{left:41%;top:-8px}.contact-cursor-collab{left:46%;bottom:0}.contact-sticker{width:49px;height:53px}.contact-sticker>svg{width:25px;height:25px}.contact-sticker-spark{left:-9px;top:-20px}.contact-sticker-heart{right:0;top:30%}.contact .footer-reference{margin-top:40px;gap:32px}}
+@media(prefers-reduced-motion:reduce){.contact-dialog[open]{animation:none}.contact-chat,.contact-chat svg{transition:none}.contact-chat:hover,.contact-chat:hover svg{transform:none}}
+@media(forced-colors:active){.contact-scene{border-color:CanvasText}.contact-title{color:CanvasText;text-shadow:none}.contact-title-stage{background:Canvas}.contact-sticker,.contact-cursor{display:none}.contact-dialog,.contact-chat,.contact-send,.contact-form input,.contact-form textarea{background:Canvas;color:CanvasText;border-color:CanvasText}}
+/* Atalhos acima da fotografia, assinatura abaixo. Foto sem sobreposições. */
+.contact .footer-reference{margin-top:0;padding:0;gap:36px}
+.contact .footer-reference .footer-socials{order:-1;padding-bottom:0;align-self:flex-start}
+.contact .footer-reference .contact-scene{width:100%;margin:0;flex:none}
+.contact .footer-reference .footer-brand{margin-top:4px}
+.contact-title{text-shadow:0 2px 4px #102035b3,0 4px 20px #10203580}
+.contact-title-stage{width:min(850px,78%);bottom:12%}
+.contact-scene-top{position:absolute;inset:auto 28px 28px auto;z-index:3;padding:0}
+.contact-chat{position:relative;isolation:isolate;overflow:hidden;display:block;min-height:54px;padding:14px 32px;border:0;border-radius:12px;background:#fff;color:var(--blue);font:500 22px/1.1 var(--font-body);letter-spacing:-.04em;box-shadow:0 6px 10px #00000026;transform:none;transition:none}
+.chat-label,.chat-label-hover{display:block;position:relative;z-index:4;transition:transform 520ms cubic-bezier(.22,.7,.2,1),opacity 360ms ease;white-space:nowrap}
+.chat-label-hover{position:absolute;inset:14px 0 auto;color:#fff;transform:translateY(58px);opacity:0}
+.chat-ripple{position:absolute;left:50%;top:calc(100% + 10px);width:460px;height:460px;border-radius:50%;z-index:1;transform:translateX(-50%) scale(.04);transition:transform 650ms cubic-bezier(.22,.7,.2,1);pointer-events:none}
+.chat-ripple-one{background:var(--lavender)}.chat-ripple-two{background:var(--pink);transition-delay:60ms;top:calc(100% + 38px);z-index:2}.chat-ripple-three{background:var(--blue);transition-delay:120ms;top:calc(100% + 66px);z-index:3}
+.contact-chat:focus-visible .chat-label{transform:translateY(-58px);opacity:0}.contact-chat:focus-visible .chat-label-hover{transform:translateY(0);opacity:1}.contact-chat:focus-visible .chat-ripple{transform:translateX(-50%) translateY(-270px) scale(1)}
+@media(hover:hover) and (pointer:fine){.contact-chat:hover{background:#fff;transform:none}.contact-chat:hover .chat-label{transform:translateY(-58px);opacity:0}.contact-chat:hover .chat-label-hover{transform:translateY(0);opacity:1}.contact-chat:hover .chat-ripple{transform:translateX(-50%) translateY(-270px) scale(1)}}
+@media(max-width:650px){.contact .footer-reference{gap:28px}.contact .footer-reference .footer-socials{padding-bottom:24px}.contact-scene-top{inset:auto 20px 24px auto}.contact-title-stage{bottom:132px;width:86%}.contact-chat{padding:14px 24px;font-size:18px;min-height:50px}.contact-meadow{height:100%}.contact-title{font-size:clamp(36px,8.9vw,58px)}}
+@media(prefers-reduced-motion:reduce){.chat-label,.chat-label-hover,.chat-ripple,.contact-linkedin-circle,.contact-copy-icon{transition:none}.contact-chat:hover .chat-label,.contact-chat:focus-visible .chat-label{transform:none;opacity:1;color:#fff}.chat-label-hover{display:none}.contact-chat:hover,.contact-chat:focus-visible{background:var(--blue)}.chat-ripple{display:none}.contact-linkedin:hover .contact-linkedin-circle{transform:none}}
+@media(forced-colors:active){.chat-ripple{display:none}.contact-chat{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}.contact-chat .chat-label{transform:none!important;opacity:1!important;color:ButtonText!important}.chat-label-hover{display:none}.contact-linkedin-circle,.contact-dialog-info .contact-copy-email{background:Canvas;color:LinkText;border-color:LinkText}}
+/* Proporções refinadas a partir da referência: título menor e menos altura total. */
+.contact{padding-top:16px;padding-bottom:24px}
+.contact .footer-reference{gap:24px}
+.contact .footer-reference .footer-socials{padding-top:16px;padding-bottom:0}
+.contact-title-stage{left:24px;bottom:64px;width:min(580px,73%);padding:32px 0}
+.contact-title{font-size:clamp(40px,4.4vw,68px);line-height:1.02;letter-spacing:-.04em}
+.contact-sticker{width:52px;height:56px}.contact-sticker>svg{width:25px;height:25px}
+.contact-sticker-spark{left:0;top:-16px}.contact-sticker-heart{right:2%;top:35%}
+.contact-cursor{width:30px;height:30px}.contact-cursor>span{left:21px;top:24px;font-size:13px;padding:4px 8px}
+.contact-scene-top{inset:auto 24px 24px auto}
+@media(max-width:650px){.contact{padding-top:12px;padding-bottom:20px}.contact .footer-reference{gap:20px}.contact .footer-reference .footer-socials{padding-top:16px;padding-bottom:16px}.contact-title-stage{left:20px;bottom:102px;width:calc(100% - 40px);padding-block:26px}.contact-title{font-size:clamp(32px,8.5vw,48px)}.contact-cursor{width:26px;height:26px}.contact-cursor>span{font-size:12px;left:18px;top:21px}.contact-sticker{width:44px;height:48px}.contact-sticker>svg{width:22px;height:22px}.contact-sticker-heart{right:0;top:27%}.contact-sticker-spark{left:0;top:-20px}.contact-scene-top{inset:auto 20px 20px auto}}
+
+/* O anel fica separado do botão para preservar o foco e o clique no rodapé. */
+.contact-chat[hidden],.scroll-progress[hidden]{display:none}
+
+.scroll-progress{
+ position:fixed;
+ right:max(24px,env(safe-area-inset-right));
+ bottom:max(24px,env(safe-area-inset-bottom));
+ z-index:9;
+ width:48px;
+ height:48px;
+ pointer-events:none;
+}
+
+.scroll-progress-shape{
+ display:grid;
+ place-items:center;
+ width:var(--progress-width,100%);
+ height:var(--progress-height,100%);
+ border:1px solid #ffffffb3;
+ border-radius:var(--progress-radius,50%);
+ background:#fff;
+ box-shadow:0 4px 16px #10203525;
+ opacity:var(--shape-opacity,1);
+ transform:translate(var(--progress-x,0px),var(--progress-y,0px));
+}
+
+.scroll-progress svg{
+ width:32px;
+ height:32px;
+ overflow:visible;
+ opacity:var(--arc-opacity,1);
+ transform:rotate(-90deg);
+}
+
+.scroll-progress-track{stroke:#2a428c26}
+.scroll-progress-arc{stroke:var(--blue);stroke-dasharray:1;stroke-dashoffset:var(--progress-offset,1)}
+.contact-chat.progress-linked{opacity:var(--chat-reveal,0)}
+.contact-chat.progress-linked:not(.progress-arrived){pointer-events:none}
+.contact-chat.progress-linked:focus{opacity:1;pointer-events:auto}
+
+@media(max-width:900px) and (min-width:651px){
+ .contact-title-stage{bottom:98px}
+}
+
+@media(max-width:650px){
+ .scroll-progress{
+  right:max(14px,env(safe-area-inset-right));
+  bottom:calc(max(var(--dock-bottom),env(safe-area-inset-bottom)) + 86px);
+  width:40px;
+  height:40px;
+ }
+ .scroll-progress svg{width:27px;height:27px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .contact-chat.progress-linked{opacity:1;pointer-events:auto}
+}
+
+@media(forced-colors:active){
+ .scroll-progress-shape{background:Canvas;border-color:CanvasText}
+ .scroll-progress-track{stroke:GrayText}
+ .scroll-progress-arc{stroke:Highlight}
+}
+/* Bandeja de vidro e atalhos granulados do portfólio. */
+.dock{
+ --dock-tile:70px;
+ width:max-content;
+ grid-template-columns:repeat(5,var(--dock-tile));
+ gap:8px;
+ padding:9px;
+ border:1px solid #ffffffb3;
+ border-radius:20px;
+ background:linear-gradient(145deg,#ffffff5c,#f7f7f74a),#c9e3fe22;
+ backdrop-filter:blur(12px) saturate(1.15);
+ -webkit-backdrop-filter:blur(12px) saturate(1.15);
+ box-shadow:inset 0 1px 1px #ffffffa3,0 4px 14px #10203530;
+}
+
+.dock a{
+ display:grid;
+ place-items:center;
+ width:var(--dock-tile);
+ height:var(--dock-tile);
+ padding:0;
+ border-radius:16px;
+ color:var(--blue);
+ transform-origin:center bottom;
+ transition:transform 280ms var(--curve);
+}
+
+.dock a:nth-child(n) .dock-icon{
+ position:relative;
+ display:block;
+ width:100%;
+ height:100%;
+ border-radius:0;
+ background:none;
+ box-shadow:none;
+}
+
+/* Compensa a margem transparente dos SVGs para o fundo colorido preencher o atalho. */
+.dock-icon img{
+ position:absolute;
+ top:50%;
+ left:50%;
+ display:block;
+ width:128%;
+ height:128%;
+ max-width:none;
+ transform:translate(-50%,-50%);
+}
+
+.dock-label{
+ position:absolute;
+ bottom:calc(100% + 12px);
+ left:50%;
+ padding:6px 10px;
+ border-radius:8px;
+ background:#fff;
+ color:var(--blue);
+ box-shadow:0 2px 6px #10203530;
+ font:600 12px/1.3 var(--font-body);
+ white-space:nowrap;
+ opacity:0;
+ pointer-events:none;
+ transform:translate(-50%,5px) scale(.96);
+ transition:opacity 160ms ease,transform 240ms var(--curve);
+}
+
+.dock a:is([aria-current="location"],[aria-current="page"])::after{
+ content:"";
+ position:absolute;
+ bottom:-5px;
+ width:5px;
+ height:5px;
+ border-radius:50%;
+ background:var(--blue);
+}
+
+.dock a:focus-visible{z-index:1;transform:translateY(-3px) scale(1.04)}
+.dock a:focus-visible .dock-label{opacity:1;transform:translate(-50%,0)}
+
+@media(hover:hover) and (pointer:fine){
+ .dock a:hover{z-index:1;transform:translateY(-3px) scale(1.04)}
+ .dock a:hover .dock-label{opacity:1;transform:translate(-50%,0)}
+}
+
+.dock a:active{transform:scale(.94);transition-duration:110ms}
+
+@media(max-width:650px){
+ .dock{--dock-tile:clamp(44px,13vw,58px);gap:5px;padding:7px;border-radius:17px}
+ .dock a{border-radius:13px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .dock a,.dock a:hover,.dock a:focus-visible,.dock a:active{transform:none;transition:none}
+ .dock-label{transition:none}
+}
+
+@media(forced-colors:active){
+ .dock,.dock-label{background:Canvas;color:CanvasText;border:1px solid CanvasText}
+ .dock a:is([aria-current="location"],[aria-current="page"])::after{background:Highlight}
+}
+@media (any-hover:hover) and (any-pointer:fine){
+ body{
+  --figma-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 21 10.5l-7.5 2.6-3.2 7L4 3Z' fill='%232a428c' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3;
+  cursor:var(--figma-cursor),auto;
+ }
+ body a,body button:enabled:not(.badge-trigger){cursor:var(--figma-cursor),pointer}
+}
+.case-view{
+ --case-ink:#202638;
+ --case-muted:#51586a;
+ --case-line:#2a428c1c;
+ background:#fff;
+ color:var(--case-ink);
+}
+.case-wide{width:min(calc(100% - 80px),1120px);margin-inline:auto}
+.case-reading{width:min(calc(100% - 48px),720px);margin-inline:auto}
+.case-topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:28px;font-size:.875rem;color:var(--blue)}
+.case-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:600 .9375rem/1.4 var(--font-body)}
+.case-back svg{width:20px;height:20px;transition:transform 200ms ease}
+.case-back:hover svg{transform:translateX(-4px)}
+.case-article{position:relative;isolation:isolate;padding-bottom:clamp(48px,6vw,88px)}
+.case-hero{position:relative;text-align:center;padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(56px,8vw,104px)}
+.case-hero::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:20%;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;background:radial-gradient(ellipse at 18% 0%,#c9e3fe99,transparent 56%),radial-gradient(ellipse at 88% 8%,#ffbcf959,transparent 56%)}
+.case-emblem{display:block;width:64px;height:64px;object-fit:cover;margin:0 auto 20px;border:1px solid #ffffffc9;border-radius:18px;box-shadow:0 5px 12px #2a428c12}
+.case-eyebrow{color:var(--blue);font:650 .8125rem/1.5 var(--font-body);letter-spacing:.055em;text-transform:uppercase}
+.case-hero h1{max-width:1040px;margin:18px auto 0;font-size:clamp(2.1rem,4.65vw,4rem);line-height:1.12;letter-spacing:-.045em;color:var(--case-ink)}
+.case-hero-description{max-width:730px;margin:24px auto 0;color:var(--case-muted);font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.65}
+.case-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:60px;align-items:start}
+.case-intro h2{margin-bottom:12px}
+.case-intro p,.case-copy p,.case-summary-card p,.case-improvements p{font-size:1rem;line-height:1.65;color:var(--case-muted)}
+.case-facts{display:grid;gap:18px;margin:0}
+.case-facts dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.045em;color:var(--blue);margin-bottom:7px}
+.case-facts dd{display:inline-block;margin:0;padding:6px 11px;background:#f2f3f6;border:1px solid #2a428c08;border-radius:999px;font-size:.8125rem;color:var(--case-ink)}
+.case-overview{margin-top:clamp(48px,6vw,80px)}
+.case-divider{display:flex;align-items:center;gap:16px;font:500 .8125rem/1.4 var(--font-body);color:var(--case-muted);letter-spacing:normal}
+.case-divider::before,.case-divider::after{content:"";height:1px;background:var(--case-line);flex:1}
+.case-divider span{padding:8px 14px;border:1px solid var(--case-line);border-radius:999px;text-align:center}
+.case-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.case-summary-card{padding:28px 24px;border:1px solid var(--case-line);border-radius:24px;background:#faf9f7;box-shadow:0 4px 10px #2a428c06}
+.case-summary-icon{display:grid;place-items:center;width:54px;height:54px;margin-bottom:28px;border-radius:50%;background:var(--pink)}
+.case-summary-icon img{display:block;width:36px;height:36px}
+.case-summary-card:nth-child(2) .case-summary-icon{background:var(--yellow)}
+.case-summary-card:nth-child(3) .case-summary-icon{background:var(--sky)}
+.case-summary-card h3{font-size:1.5rem;margin-bottom:14px;letter-spacing:-.025em}
+.case-summary-card p+p{margin-top:16px}
+.case-summary-card p{font-size:.9375rem}
+.case-section{margin-top:clamp(64px,8vw,112px)}
+.case-copy{display:grid;gap:18px}
+.case-copy h2{font-size:clamp(1.75rem,3vw,2.65rem);line-height:1.15;color:var(--case-ink)}
+.case-copy .case-lead{font-size:clamp(1.2rem,1.8vw,1.55rem);line-height:1.55;color:var(--case-ink)}
+.case-comparison{margin-top:38px}
+.case-compare{position:relative;display:grid;gap:16px;overflow:hidden;border:1px solid var(--case-line);border-radius:20px;background:#f6f6f8;user-select:none}
+.case-compare-before,.case-compare-after{position:relative;min-width:0}
+.case-compare img{display:block;width:100%;height:auto}
+.case-compare-label{position:absolute;top:16px;left:16px;padding:5px 12px;border:1px solid #ffffff33;border-radius:999px;background:#202638b8;color:#fff;font:650 .8125rem/1.4 var(--font-body);pointer-events:none}
+.case-compare-after .case-compare-label{left:auto;right:16px}
+.case-compare-divider,.case-compare-handle{display:none}
+.case-compare.is-ready{display:block;isolation:isolate;touch-action:pan-y pinch-zoom}
+.case-compare.is-ready .case-compare-before{position:absolute;inset:0;z-index:1;clip-path:url(/portfolio-viviane-ambrosio/soma/#triagem-compare-clip)}
+.case-compare.is-ready .case-compare-divider{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.case-compare-line{stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 2px #20263840)}
+.case-compare.is-ready .case-compare-handle{position:absolute;left:var(--compare-position);top:50%;z-index:3;display:grid;place-items:center;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#202638;box-shadow:0 2px 10px #20263830;pointer-events:none}
+.case-compare-handle svg{width:22px;height:16px}
+.case-view .case-compare-input{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.case-compare:has(.case-compare-input:focus-visible){outline:3px solid var(--blue);outline-offset:4px}
+.case-visual{position:relative;display:block;overflow:hidden;border:1px solid var(--case-line);border-radius:20px;background:#f6f6f8;text-decoration:none;isolation:isolate}
+.case-visual img{display:block;width:100%;height:auto}
+.case-expand{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:36px;height:36px;background:#fffffff2;border:1px solid var(--case-line);border-radius:50%;font:500 21px/1 var(--font-body);color:var(--blue);box-shadow:0 2px 6px #0000000d;transition:transform 200ms ease}
+.case-visual:hover .case-expand{transform:translate(2px,-2px)}
+.case-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.case-question{padding:24px;border:1px solid var(--case-line);border-radius:20px;background:#f4f4f7}
+.case-question h3{font:600 .8125rem/1.4 var(--font-body);margin-bottom:12px;color:var(--case-muted)}
+.case-question p{font-size:1.125rem;line-height:1.5;font-weight:600}
+.case-question-after{background:#e7fc9359}
+.case-flow{margin-top:32px}
+.case-flow .case-visual{padding:24px;background:#faf9f7}
+.case-flow figcaption{text-align:right;margin-top:10px;font-size:.8125rem;color:var(--blue)}
+.case-section-label{font-weight:650}
+.case-screen-grid{display:grid;width:min(calc(100% - 48px),800px);grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;margin-top:36px}
+.case-screen-grid .case-visual{aspect-ratio:195/268;border-radius:18px}
+.case-screen-grid .case-visual img{height:100%;object-fit:cover}
+.case-screen-caption{margin-top:20px;font-size:.875rem;color:var(--case-muted);text-align:center}
+.case-improvements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin-top:30px}
+.case-improvement-folder{
+ --folder-front:var(--lavender);
+ --folder-ink:#20356d;
+ --folder-back:var(--sky);
+ position:relative;
+ isolation:isolate;
+ min-height:400px;
+ overflow:hidden;
+ border:1px solid var(--case-line);
+ border-radius:28px;
+ background:var(--folder-back);
+ color:var(--folder-ink);
+}
+.case-improvement-folder:nth-child(2){--folder-front:var(--sky);--folder-back:var(--lavender)}
+.case-improvement-folder:nth-child(3){--folder-front:var(--lime);--folder-back:var(--sky)}
+.case-improvement-folder:nth-child(4){--folder-front:var(--pink);--folder-back:var(--lavender)}
+.case-folder-back{position:absolute;inset:8px;border-radius:20px;overflow:hidden;background:var(--folder-back);color:var(--folder-ink)}
+.case-folder-back img{position:absolute;top:25px;left:30px;width:74px;height:74px;transform:rotate(-12deg)}
+.case-folder-front{position:absolute;isolation:isolate;inset:78px 8px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:22px 20px 20px;transition:top 500ms cubic-bezier(.22,1,.36,1)}
+.case-folder-shape{position:absolute;inset:0;z-index:-1;width:100%;height:100%;fill:var(--folder-front);filter:drop-shadow(0 -3px 4px #101c3b12)}
+.case-folder-number{font:500 54px/1.1 var(--font-body);letter-spacing:-.065em}
+.case-folder-arrow{position:absolute;right:20px;top:44px;font-size:20px;line-height:1}
+.case-folder-copy h3{font:650 1.05rem/1.3 var(--font-body);margin-bottom:8px;letter-spacing:-.02em}
+.case-improvements .case-folder-copy p{font-size:.875rem;line-height:1.5;color:inherit}
+.case-conclusion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.case-result-card{display:flex;flex-direction:column;gap:40px;min-height:460px;padding:36px;border:1px solid var(--case-line);border-radius:28px;background:#fafafa;box-shadow:0 4px 9px #20263807}
+.case-result-symbol{display:grid;place-items:center;width:84px;height:84px;flex:none;border-radius:50%;background:var(--sky)}
+.case-result-symbol img{display:block;width:64px;height:64px}
+.case-result-card:nth-child(2) .case-result-symbol{background:var(--lime)}
+.case-result-copy{margin-top:auto}
+.case-result-copy h2{font-size:clamp(1.6rem,2.3vw,2.1rem);line-height:1.2;margin-bottom:18px}
+.case-result-copy p{font-size:1rem;line-height:1.65;color:var(--case-muted)}
+.case-result-copy p+p{margin-top:12px}
+.case-next{margin-top:clamp(64px,8vw,112px);overflow:hidden;border-block:1px solid var(--case-line)}
+.case-view a.case-next-link{display:block;padding-block:clamp(36px,5vw,72px);color:var(--case-ink);text-decoration:none;cursor:pointer}
+.case-next-track{display:flex;width:max-content;animation:case-next-loop 38s linear infinite}
+.case-next-group{display:flex;flex:none;align-items:center;gap:72px;padding-inline-end:72px}
+.case-next-unit{display:flex;align-items:center;gap:36px}
+.case-next-title{font:600 clamp(2.25rem,4.6vw,4.4rem)/1.12 var(--font-heading);letter-spacing:-.045em;white-space:nowrap;transition:color 200ms ease}
+.case-next-preview{display:grid;gap:10px;width:clamp(140px,17vw,230px);flex:none}
+.case-next-preview img{display:block;width:100%;height:auto;border-radius:20px}
+.case-next-name{font:500 .8125rem/1.4 var(--font-body);text-align:center;color:var(--case-muted)}
+.case-next-link:hover .case-next-title{color:var(--blue)}
+.case-next-link:focus-visible{outline-offset:-5px}
+.case-next-link:focus-visible .case-next-track{animation-play-state:paused}
+@keyframes case-next-loop{to{transform:translateX(-50%)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.case-improvement-folder:hover .case-folder-front{top:134px}}
+@media(hover:none){.case-folder-front{top:102px}}
+.case-view .contact{margin-top:0}
+/* Ellun: leitura estreita, painéis largos e elementos originais do sistema. */
+.ellun-media{margin-top:36px}
+.case-ellun>.case-topbar{margin-bottom:0}
+.case-ellun .case-intro+.ellun-media{margin-top:64px}
+.ellun-users-intro{margin-top:28px;font-size:1rem;line-height:1.65;color:var(--case-muted)}
+.ellun-benchmark-list{margin-top:22px}
+.ellun-benchmark-list ul,.ellun-stories ul{padding-left:20px;font-size:1rem;line-height:1.65;color:var(--case-muted)}
+.ellun-benchmark-list li+li,.ellun-stories li+li{margin-top:10px}
+.ellun-competitors .case-visual{background:#f5f4f8;padding:28px}
+.ellun-flow-stack{display:grid;gap:20px;margin-top:36px}
+.ellun-flow-item{margin:0}
+.ellun-flow-item .case-visual{padding:24px;background:#f6f5f8}
+.ellun-wireframes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:36px}
+.ellun-wireframes figure{margin:0}
+.ellun-wireframe-master{position:sticky;top:36px}
+.ellun-foundations{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:36px}
+.ellun-foundation{grid-column:span 3;min-width:0;overflow:hidden;border:1px solid var(--case-line);border-radius:24px;background:#f3efed;padding:24px 18px 18px}
+.ellun-foundation h3{font:650 1.125rem/1.4 var(--font-body);margin:0 6px 20px}
+.ellun-foundation a{display:block;border-radius:12px}
+.ellun-foundation svg{display:block;width:100%;height:clamp(360px,42vw,560px)}
+.ellun-foundation-colors{grid-column:span 6}
+.ellun-foundation-grid{grid-column:span 8}
+.ellun-foundation-shadows{grid-column:span 4}
+.ellun-foundation-grid svg,.ellun-foundation-shadows svg{height:clamp(340px,40vw,500px)}
+.ellun-components{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px;align-items:start}
+.ellun-component{margin:0;min-width:0}
+.ellun-component-11,.ellun-component-12,.ellun-component-15{grid-column:1/-1}
+.ellun-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.ellun-stories section{padding:28px;border:1px solid var(--case-line);border-radius:24px;background:#faf9f7}
+.ellun-stories h3{font-size:1.2rem;margin-bottom:20px}
+.ellun-stories section:nth-child(2){background:#f1f5fb}
+.ellun-rules,.ellun-final-screens{display:grid;gap:24px;margin-top:36px}
+.ellun-rule,.ellun-final-screen{margin:0}
+.ellun-final-screens{gap:40px}
+@media(max-width:900px){
+ .ellun-foundation{grid-column:span 6}
+ .ellun-foundation-colors{grid-column:1/-1}
+ .ellun-foundation-colors svg{height:auto;max-height:650px}
+ .ellun-stories{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .ellun-wireframes,.ellun-components,.ellun-foundations{grid-template-columns:1fr;gap:20px}
+ .ellun-wireframe-master{position:static}
+ .ellun-foundation,.ellun-foundation-colors,.ellun-foundation-grid,.ellun-foundation-shadows{grid-column:auto}
+ .ellun-foundation svg,.ellun-foundation-colors svg{height:auto;max-height:none}
+ .ellun-foundation-branding svg,.ellun-foundation-type svg,.ellun-foundation-shadows svg{max-height:620px}
+ .ellun-component{grid-column:auto}
+ .ellun-stories section{padding:24px}
+ .ellun-competitors .case-visual,.ellun-flow-item .case-visual{padding:14px}
+ .ellun-final-screens{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){.ellun-wireframe-master{position:static}}
+@media(forced-colors:active){.ellun-foundation,.ellun-stories section:nth-child(n){background:Canvas;color:CanvasText}}
+.case-compact .case-improvement-folder{display:flex;flex-direction:column;min-height:0;padding-bottom:12px}
+.case-dashboard .case-improvement-folder{--folder-front:var(--blue);--folder-back:var(--sky);--folder-ink:#fff}
+.case-dashboard .case-improvement-folder:nth-child(2){--folder-front:var(--pink);--folder-back:var(--lavender);--folder-ink:var(--blue)}
+.case-dashboard .case-improvement-folder:nth-child(3){--folder-front:var(--sky);--folder-back:var(--sand);--folder-ink:var(--blue)}
+.case-dashboard .case-improvement-folder:nth-child(4){--folder-front:var(--sand);--folder-back:var(--lime);--folder-ink:var(--blue)}
+.case-compact .case-folder-front{position:relative;inset:auto;flex:1;min-height:16rem;margin:50px 8px 8px;padding:20px;gap:24px;transition:transform 400ms cubic-bezier(.22,1,.36,1)}
+.case-compact .case-folder-number{font-size:2.25rem}
+.case-compact .case-folder-back img{top:14px;left:22px;width:46px;height:46px}
+.case-compact .case-folder-copy p{font-size:1rem}
+.case-view .case-intro .case-confidentiality{margin-top:20px;padding-top:16px;border-top:1px solid var(--case-line);font-size:.875rem;line-height:1.6}
+.case-dashboard-screen{margin-top:36px}
+.case-dashboard-details{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:32px}
+.case-dashboard-details section{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:11rem;padding:28px;border:1px solid var(--case-line);border-radius:24px;background:var(--sand);color:var(--blue)}
+.case-dashboard-details section:first-child{grid-column:span 2;background:var(--sky)}
+.case-dashboard-details section:nth-child(2){grid-column:span 4}
+.case-dashboard-details section:nth-child(3){background:var(--lavender)}
+.case-dashboard-details section:nth-child(4){background:var(--lime)}
+.case-dashboard-details h3{font-size:1.2rem;margin-bottom:10px}
+.case-dashboard-details p{font-size:1rem;line-height:1.65}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.case-compact .case-improvement-folder:hover .case-folder-front{top:auto;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.case-compact .case-folder-front{transition:none}}
+.case-dashboard-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:36px}
+.case-decisions{display:grid;gap:16px;margin-top:36px}
+.case-decision-head,.case-decision-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:26px 28px}
+.case-decision-head{padding-block:0;font:650 .75rem/1.5 var(--font-body);text-transform:uppercase;letter-spacing:.055em;color:var(--blue)}
+.case-decision-row{align-items:center;border:1px solid var(--case-line);border-radius:24px;background:var(--pink);color:#20356d}
+.case-decision-row:nth-child(3){background:var(--sky)}
+.case-decision-row:nth-child(4){background:var(--lime)}
+.case-decision-row:nth-child(5){background:var(--lavender)}
+.case-decision-row h3{font:650 1rem/1.5 var(--font-body)}
+.case-decision-row dl{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:0}
+.case-decision-row dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.case-decision-row dd{margin:0;font-size:1rem;line-height:1.65}
+.case-dashboard-conclusion{margin-top:30px;align-items:start}
+.case-dashboard-conclusion .case-result-copy{margin-top:0}
+.case-dashboard-conclusion h3{font-size:clamp(1.6rem,2.3vw,2.1rem);line-height:1.2;margin-bottom:18px}
+.case-dashboard-conclusion ul{padding-left:20px;margin:0 0 24px;font-size:1rem;line-height:1.65;color:var(--case-muted)}
+.case-dashboard-conclusion li+li{margin-top:8px}
+@media(max-width:900px){
+ .case-decision-head,.case-decision-row{gap:20px;padding-inline:20px}
+ .case-decision-row dl{gap:20px}
+}
+@media(max-width:650px){
+ .case-compact .case-folder-front{min-height:13rem}
+ .case-dashboard-pair,.case-dashboard-details{grid-template-columns:1fr;gap:24px}
+ .case-dashboard-details section,.case-dashboard-details section:first-child,.case-dashboard-details section:nth-child(2){grid-column:auto;min-height:0;padding:24px;gap:12px}
+ .case-decision-head{display:none}
+ .case-decision-row{grid-template-columns:1fr;gap:20px;padding:24px}
+ .case-decision-row dl{grid-column:auto;grid-template-columns:1fr;gap:16px}
+ .case-decision-row dt{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:.75rem;font-weight:650;letter-spacing:.045em;text-transform:uppercase;margin-bottom:6px}
+}
+@media(forced-colors:active){
+ .case-decision-row,.case-dashboard-details section:nth-child(n){background:Canvas;color:CanvasText}
+ .case-dashboard .case-improvement-folder:nth-child(n){--folder-front:Canvas;--folder-back:Canvas;--folder-ink:CanvasText}
+}
+@media(max-width:900px){
+ .case-wide{width:calc(100% - 48px)}
+ .case-summary-grid{gap:14px}
+ .case-summary-card{padding:24px 18px}
+ .case-summary-card p{font-size:.875rem}
+ .case-improvements{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .case-result-card{padding:28px;gap:32px}
+}
+@media(max-width:650px){
+ .case-wide,.case-reading{width:calc(100% - 40px)}
+ .case-topbar{padding-top:16px;font-size:.75rem}
+ .case-hero{padding-top:44px;padding-bottom:48px}
+ .case-emblem{width:56px;height:56px;margin-bottom:16px}
+ .case-hero h1{font-size:clamp(1.9rem,7.8vw,2.75rem);letter-spacing:-.04em}
+ .case-hero-description{font-size:1rem;margin-top:20px}
+ .case-intro{grid-template-columns:1fr;gap:28px}
+ .case-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .case-summary-grid,.case-question-grid,.case-improvements,.case-conclusion{grid-template-columns:1fr}
+ .case-improvement-folder{min-height:360px}
+ .case-result-card{min-height:0;padding:28px;gap:36px}
+ .case-next-group{gap:36px;padding-inline-end:36px}
+ .case-next-unit{gap:24px}
+ .case-summary-card{padding:24px}
+ .case-summary-card p{font-size:.9375rem}
+ .case-summary-icon{margin-bottom:20px}
+ .case-divider{gap:10px;font-size:.75rem}
+ .case-divider span{padding:7px 10px}
+ .case-flow .case-visual{padding:18px 12px}
+ .case-screen-grid{grid-template-columns:1fr;gap:20px}
+ .case-screen-grid .case-visual{border-radius:14px}
+ .case-expand{right:7px;bottom:7px;width:30px;height:30px;font-size:18px}
+ .case-compare-label{top:10px;left:10px;font-size:.75rem;padding:4px 9px}
+ .case-compare-after .case-compare-label{right:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .case-motion [data-case-reveal]{opacity:0;transform:translateY(16px)}
+ .case-motion [data-case-reveal].case-entered{opacity:1;transform:none;transition:opacity 700ms ease,transform 700ms cubic-bezier(.22,1,.36,1)}
+ .case-summary-grid [data-case-reveal]:nth-child(2),
+ .case-screen-grid [data-case-reveal]:nth-child(2){transition-delay:70ms}
+ .case-summary-grid [data-case-reveal]:nth-child(3),
+ .case-screen-grid [data-case-reveal]:nth-child(3){transition-delay:140ms}
+ .case-screen-grid [data-case-reveal]:nth-child(4){transition-delay:210ms}
+}
+@media(prefers-reduced-motion:reduce){
+ .case-back svg,.case-expand,.case-folder-front,.case-next-title{transition:none}
+ .case-back:hover svg,.case-visual:hover .case-expand{transform:none}
+ .case-next-track{animation:none;width:auto;justify-content:center}
+ .case-next-title{white-space:normal;text-align:center}
+ .case-next-group{padding:0}
+ .case-next-group+.case-next-group,.case-next-unit+.case-next-unit{display:none}
+ .case-next-unit{flex-wrap:wrap;justify-content:center;padding-inline:20px}
+}
+@media(forced-colors:active){
+ .case-view{background:Canvas;color:CanvasText;--case-ink:CanvasText;--case-muted:CanvasText;--case-line:CanvasText}
+ .case-hero::before{display:none}
+ .case-summary-card,.case-question,.case-result-card,.case-flow .case-visual,.case-visual,.case-facts dd,.case-expand{background:Canvas;color:CanvasText}
+ .case-improvement-folder{--folder-front:Canvas;--folder-ink:CanvasText;--folder-back:Canvas;border-color:CanvasText}
+ .case-folder-back{background:Canvas}
+ .case-folder-shape{stroke:CanvasText}
+ .case-compare-line{stroke:CanvasText}
+ .case-compare.is-ready .case-compare-handle{background:Canvas;color:CanvasText;border:1px solid CanvasText}
+ .case-compare-label{background:Canvas;color:CanvasText;border-color:CanvasText}
+ .case-view a.case-next-link{background:Canvas;color:LinkText;border-color:CanvasText}
+}
+.soma-case{--soma-navy:#243b53;--soma-cream:#f7f3eb;--soma-peach:#f2b28d;--soma-mist:#dce6ef;--case-ink:#252a30;--case-muted:#5a6470;--blue:#243b53}
+.soma-draft{font-size:.75rem;border:1px solid #243b5326;border-radius:99px;padding:7px 12px;color:#5a6470}
+.soma-case .case-hero{padding-top:76px;padding-bottom:52px}.soma-case .case-hero::before{background:linear-gradient(#f7f3eb,#fff)}
+.soma-case .case-hero h1{font-size:clamp(3rem,7vw,6.4rem);max-width:900px;line-height:1.03;letter-spacing:-.055em;color:var(--soma-navy)}
+.soma-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0;margin:24px 0 0;font-size:.8rem}.soma-tags li{border:1px solid #243b5320;border-radius:99px;padding:8px 14px}
+.soma-cover{overflow:hidden;border-radius:28px;background:#e4e7ea}.soma-cover img{width:100%;height:auto;display:block}.soma-space{margin-top:40px}
+.soma-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.soma-three>section{padding:30px;border:1px solid #243b5318;background:var(--soma-cream);border-radius:24px}.soma-three h3,.soma-decisions h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.025em;margin:20px 0 12px}.soma-three p,.soma-decisions p{color:var(--case-muted);line-height:1.65;font-size:1rem}.soma-step{font:600 .8rem/1 var(--font-body);color:var(--soma-navy)}
+.soma-note{padding:18px 20px;border-left:3px solid var(--soma-peach);font-size:.875rem!important;line-height:1.65;color:var(--case-muted);background:#f7f3eb77}
+.soma-research{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.soma-stat{padding:36px;border-radius:28px;background:var(--soma-cream);display:flex;flex-direction:column;gap:16px}.soma-stat>strong{font:650 clamp(2.75rem,5vw,4.75rem)/1 var(--font-heading);letter-spacing:-.05em}.soma-stat h3{font-size:1.45rem;line-height:1.2;letter-spacing:-.025em}.soma-stat p{font-size:1rem;line-height:1.65}.soma-dark{background:var(--soma-navy);color:white}.soma-peach{background:var(--soma-peach)}.soma-mist{background:var(--soma-mist)}
+.soma-details{border-block:1px solid #243b5326;padding-block:20px;margin-top:12px;font-size:.9375rem}.soma-details summary{cursor:pointer;font-weight:650;color:var(--soma-navy);padding:8px 0;min-height:44px}.soma-details div{display:grid;gap:16px;padding-top:18px}
+.soma-decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.soma-decisions section{padding:24px 0;border-top:1px solid #243b5340}.soma-decisions span{font-size:.8rem;color:var(--soma-navy)}
+.soma-brand{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-radius:28px;background:var(--soma-cream);padding:48px;align-items:center}.soma-brand h2{font-size:clamp(1.8rem,3vw,2.65rem);line-height:1.15;margin:16px 0 20px}.soma-brand p{font-size:1rem;line-height:1.65;color:var(--case-muted)}.soma-replay{display:inline-flex;gap:16px;align-items:center;border:1px solid #243b5344;background:transparent;color:var(--soma-navy);font:600 .875rem var(--font-body);padding:12px 18px;border-radius:99px;min-height:44px;cursor:pointer;margin-top:24px}.soma-replay:hover{background:#dce6ef}.soma-replay:focus-visible,.soma-details summary:focus-visible{outline:3px solid #243b53;outline-offset:5px}
+.soma-splash{position:relative;aspect-ratio:1/1.15;border-radius:24px;background:var(--soma-navy);overflow:hidden;color:white;display:grid;place-items:center;text-align:center}.soma-splash-logo{display:grid;justify-items:center;gap:22px}.soma-splash-logo img:first-child{width:66px;height:66px;object-fit:contain;filter:brightness(0) invert(1)}.soma-splash-logo img:nth-child(2){width:120px;height:auto;filter:brightness(0) invert(1)}.soma-splash-logo p{color:white;font-size:1rem}.soma-splash-next{position:absolute;inset:0;background:var(--soma-cream);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:var(--soma-navy);opacity:0;padding:24px;pointer-events:none}.soma-splash-next span{font-size:1.2rem}.soma-splash-next strong{font-size:2rem;line-height:1.1;letter-spacing:-.03em}.soma-splash.is-playing .soma-splash-logo{animation:soma-out 200ms ease-out 1200ms both}.soma-splash.is-playing .soma-splash-next{animation:soma-in 200ms ease-out 1200ms both}@keyframes soma-out{from{opacity:1}to{opacity:0}}@keyframes soma-in{from{opacity:0}to{opacity:1}}
+.soma-system{display:grid;grid-template-columns:1fr 1fr;gap:20px}.soma-system>section,.soma-components{border:1px solid #243b531a;border-radius:28px;overflow:hidden;background:#f7f3eb;padding:32px}.soma-system h3{font-size:1.4rem;line-height:1.25;letter-spacing:-.025em}.soma-system p{font-size:.9375rem;line-height:1.65;color:var(--case-muted);margin-top:16px}.soma-system-colors{grid-column:1/-1}.soma-swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}.soma-swatches>div{min-height:170px;background:var(--swatch);color:var(--swatch-ink,#252a30);border:1px solid #243b531a;border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;font-size:.8rem}.soma-swatches strong{font-weight:600}.soma-type>span,.soma-tokens>span{font-size:.8rem}.soma-type-aa{display:block;font:600 100px/1.2 system-ui,sans-serif;letter-spacing:-.08em;margin:16px 0}.soma-value{display:grid;gap:8px;margin-top:26px}.soma-value small{font-size:.75rem}.soma-value strong{font:bold 36px/42px system-ui,sans-serif;letter-spacing:-.03em}.soma-scale{display:flex;align-items:flex-end;gap:10px;height:160px;margin-top:24px}.soma-scale i{display:flex;align-items:flex-end;justify-content:center;flex:1;background:var(--soma-navy);height:calc(var(--space)*4px);min-height:26px;color:white;border-radius:6px 6px 0 0;font:500 .7rem system-ui;padding-bottom:5px}.soma-components{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.7fr;gap:40px;background:var(--soma-mist);align-items:start}.soma-components img{width:100%;height:auto;border-radius:18px;background:white}
+.soma-phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:44px;background:var(--soma-cream);border-radius:28px}.soma-phones.soma-mist{background:var(--soma-mist)}.soma-phones figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:20px}.soma-phones img{display:block;width:100%;max-width:300px;height:auto;border-radius:24px;box-shadow:0 14px 28px #243b5312}.soma-phones figcaption{font-size:.8125rem;color:var(--soma-navy);text-align:center;line-height:1.5}.soma-pair{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:12%}
+.soma-recovery{display:grid;grid-template-columns:1fr .75fr;gap:80px;align-items:center;padding:48px;background:var(--soma-mist);border-radius:28px}.soma-recovery img{width:100%;max-width:300px;justify-self:center;height:auto;border-radius:24px;box-shadow:0 14px 28px #243b5312}.soma-end{display:grid;justify-items:center;text-align:center;gap:28px;margin-top:100px}.soma-end img{width:54px;height:54px;object-fit:contain;filter:brightness(0) saturate(100%)}.soma-end p{font:600 clamp(1.8rem,4vw,3rem)/1.15 var(--font-heading);letter-spacing:-.04em;color:var(--soma-navy)}
+@media(max-width:800px){.soma-three,.soma-decisions{grid-template-columns:1fr}.soma-brand{padding:28px;gap:28px}.soma-brand,.soma-recovery{grid-template-columns:1fr}.soma-splash{aspect-ratio:1.4}.soma-phones{gap:18px;padding:24px}.soma-swatches{grid-template-columns:repeat(3,1fr)}.soma-swatches>div{min-height:130px}.soma-components{grid-template-columns:1fr;gap:24px}.soma-recovery{padding:32px;gap:28px}}
+@media(max-width:550px){.soma-case .case-hero{padding-top:48px}.soma-case .case-hero h1{font-size:clamp(2.75rem,13vw,4rem)}.soma-draft{font-size:.65rem}.soma-research,.soma-system{grid-template-columns:1fr}.soma-stat{padding:28px}.soma-swatches{grid-template-columns:repeat(2,1fr)}.soma-system>section,.soma-components{padding:24px}.soma-phones,.soma-pair{grid-template-columns:1fr;padding:28px;gap:40px}.soma-phones img{max-width:290px}.soma-recovery{padding:24px}.soma-cover{border-radius:18px}.soma-three>section{padding:24px}.soma-end{margin-top:72px}.soma-splash-next strong{font-size:1.6rem}.soma-space{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.soma-splash.is-playing .soma-splash-logo,.soma-splash.is-playing .soma-splash-next{animation:none}.soma-replay{display:none}}
+
+/* Padrão editorial dos cases publicados; marca SOMA nos exhibits. */
+.soma-data-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}.soma-data-card{min-width:0;padding:30px;background:var(--soma-cream);border:1px solid var(--case-line);border-radius:24px;display:flex;flex-direction:column;gap:16px}.soma-data-card h3{font-size:1.45rem;line-height:1.2;letter-spacing:-.025em;color:var(--soma-navy)}.soma-data-card>p:not(.soma-small){font-size:.875rem;line-height:1.65;color:var(--case-muted)}.soma-data-frequency,.soma-data-base,.soma-data-trigger{grid-column:span 7}.soma-data-credit,.soma-data-abandon,.soma-data-limits{grid-column:span 5}.soma-data-credit{background:var(--soma-mist)}.soma-data-abandon{background:#fbe9dd}.soma-data-base{background:var(--soma-navy)}.soma-data-base h3,.soma-data-base p,.soma-data-base .soma-small{color:#fff!important}.soma-data-number{font:650 clamp(2.5rem,4vw,4rem)/1 var(--font-heading);letter-spacing:-.045em;color:var(--soma-navy)}.soma-data-bars{display:grid;gap:18px;margin-top:10px}.soma-data-bars span{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:.8125rem;line-height:1.5;color:var(--soma-navy)}.soma-data-bars b{white-space:nowrap;font-weight:650}.soma-data-bars i{display:block;position:relative;height:7px;background:#243b5312;border-radius:20px;margin-top:8px;overflow:hidden}.soma-data-bars i::after{content:'';display:block;height:100%;width:var(--bar);background:var(--soma-navy);border-radius:20px}.soma-data-dots{display:flex;gap:10px;margin-block:12px}.soma-data-dots i{width:28px;height:28px;border-radius:50%;background:var(--soma-navy)}.soma-data-dots i.is-peach{background:var(--soma-peach)}.soma-data-legend{display:grid;grid-template-columns:1fr 1fr;gap:20px}.soma-data-legend div{display:grid;gap:8px}.soma-data-legend strong{font:600 2rem/1 var(--font-heading);color:var(--soma-navy)}.soma-data-legend span{font-size:.8125rem;line-height:1.5;color:var(--case-muted)}.soma-data-split{display:grid;grid-template-columns:3fr 1fr;gap:8px;margin-block:8px}.soma-data-split>div{display:flex;flex-direction:column;gap:10px;padding:18px 14px;background:#ffffff12;border-radius:16px}.soma-data-split>div:first-child{background:var(--soma-mist);color:var(--soma-navy)}.soma-data-split>div:last-child{color:#fff}.soma-data-split strong{font:600 2.5rem/1 var(--font-heading)}.soma-data-split span{font-size:.75rem;line-height:1.5}.soma-data-limits ul{display:grid;gap:14px;margin:0;padding-left:18px;font-size:.875rem;line-height:1.65;color:var(--case-muted)}
+.soma-motion-control.soma-replay{position:absolute;right:18px;bottom:18px;display:grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0;margin:0;border:1px solid #ffffff66;border-radius:50%;background:#ffffff0d;color:white;cursor:pointer}.soma-motion-control.soma-replay:hover{background:#ffffff24}.soma-motion-control.soma-replay:focus-visible{outline:2px solid white;outline-offset:4px}.soma-motion-control svg{display:block;width:20px;height:20px}.soma-motion-control .soma-play-icon{display:none}.soma-motion-control[aria-pressed="true"] .soma-pause-icon{display:none}.soma-motion-control[aria-pressed="true"] .soma-play-icon{display:block}.soma-control-tip{position:absolute;right:0;bottom:calc(100% + 10px);padding:7px 10px;background:white;color:var(--soma-navy);box-shadow:0 4px 16px #0002;border-radius:8px;white-space:nowrap;font:500 .75rem/1.4 var(--font-body);opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity 150ms ease,transform 150ms ease;pointer-events:none}.soma-motion-control:hover .soma-control-tip,.soma-motion-control:focus-visible .soma-control-tip{opacity:1;visibility:visible;transform:none}
+@media(max-width:550px){.soma-data-bento{grid-template-columns:1fr}.soma-data-card{grid-column:1;padding:24px}.soma-data-bars span{font-size:.75rem}.soma-data-split{grid-template-columns:1.6fr 1fr}}
+@media(prefers-reduced-motion:reduce){.soma-motion-control.soma-replay{display:none}.soma-control-tip{transition:none}}
+.soma-button-states img{border-radius:999px}.soma-option-stack img{border-radius:16px}.soma-card-stack img{border-radius:20px}
+.soma-case{--case-ink:#202638;--case-muted:#51586a;--blue:#2a428c}.soma-case .case-hero{padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(56px,8vw,104px)}.soma-case .case-hero h1{max-width:1040px;font-size:clamp(2.1rem,4.65vw,4rem);line-height:1.12;letter-spacing:-.045em;color:var(--case-ink)}.soma-case .case-hero::before{background:radial-gradient(ellipse at 18% 0%,#c9e3fe99,transparent 56%),radial-gradient(ellipse at 88% 8%,#ffbcf959,transparent 56%)}.soma-case .case-emblem{object-fit:contain;padding:10px;background:var(--soma-cream)}.soma-cover{margin-top:48px}.soma-overview{margin-top:56px}.soma-overview .case-summary-icon{margin-bottom:18px}
+.soma-source-note{font-size:.8125rem!important;line-height:1.65;color:var(--case-muted)}.soma-source-link,.soma-source-note a,.soma-flow-grid a{color:var(--blue);text-underline-offset:5px}.soma-source-link{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}.soma-small{font-size:.75rem!important;line-height:1.5;letter-spacing:.025em;color:var(--soma-navy)}
+.soma-benchmark{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.soma-bench-card{padding:28px;background:#faf9f7;border:1px solid var(--case-line);border-radius:24px}.soma-bench-monogram{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--soma-mist);color:var(--soma-navy);font:600 1rem var(--font-heading);margin-bottom:20px}.soma-bench-card h3{font-size:1.5rem}.soma-bench-card p{font-size:.9375rem;line-height:1.65;color:var(--case-muted);margin-top:14px}.soma-bench-card .soma-bench-label{font-size:.8125rem;font-weight:650;color:var(--soma-navy);margin-top:8px}.soma-bench-card>div{margin-top:24px;padding-top:20px;border-top:1px solid var(--case-line)}.soma-bench-card>div strong{font-size:.8125rem;color:var(--soma-navy)}
+.soma-csd,.soma-flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.soma-csd>section,.soma-flow-grid>section{padding:28px;border:1px solid var(--case-line);border-radius:24px}.soma-csd>section{background:var(--soma-cream)}.soma-csd>section:nth-child(2){background:var(--soma-mist)}.soma-csd>section:nth-child(3){background:#fbe9dd}.soma-csd-letter{display:inline-grid;place-items:center;width:44px;height:44px;margin-bottom:24px;border:1px solid #243b5340;border-radius:50%;font:600 1.1rem var(--font-heading);color:var(--soma-navy)}.soma-csd h3,.soma-flow-grid h3{font-size:1.4rem;line-height:1.2}.soma-csd .soma-small{margin-top:8px;min-height:36px}.soma-csd ul{padding-left:18px;margin:20px 0 0;display:grid;gap:16px;color:var(--case-muted);font-size:.9375rem;line-height:1.65}
+.soma-flow-grid>section{display:flex;flex-direction:column}.soma-flow-number{color:var(--blue);font-size:.8rem;margin-bottom:24px}.soma-flow-grid ol{list-style:none;padding:0;margin:24px 0;display:grid;gap:24px;counter-reset:flow-step}.soma-flow-grid li{position:relative;counter-increment:flow-step;border:1px solid #243b5320;border-radius:12px;padding:12px 12px 12px 34px;background:#faf9f7;font-size:.8125rem;line-height:1.5}.soma-flow-grid li::before{content:counter(flow-step);position:absolute;left:12px;font-size:.7rem;top:14px;color:var(--soma-navy)}.soma-flow-grid li+li::after{content:'↓';position:absolute;left:50%;top:-23px;color:#243b5370}.soma-flow-branch{padding:16px;border-radius:14px;background:var(--soma-mist);font-size:.8125rem;line-height:1.65;color:var(--soma-navy);margin-top:auto}.soma-flow-grid a{font-size:.8125rem;display:inline-flex;min-height:44px;align-items:center;margin-top:16px}
+.soma-component-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}.soma-component-tile{min-width:0;overflow:hidden;border:1px solid #243b531a;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:28px;background:var(--soma-cream)}.soma-component-tile h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.025em;color:var(--soma-navy);margin-top:8px}.soma-component-tile img{max-width:100%;height:auto;display:block;object-fit:contain}.soma-tile-buttons{grid-column:span 6}.soma-tile-cards{grid-column:span 6;background:var(--soma-mist)}.soma-tile-selection{grid-column:span 5;background:#fbe9dd}.soma-tile-navigation{grid-column:span 7;background:var(--soma-navy)}.soma-tile-navigation h3,.soma-tile-navigation .soma-small{color:white}.soma-tile-lists{grid-column:span 7;background:#e9edf1}.soma-tile-controls{grid-column:span 5}.soma-tile-note{font-size:.8125rem;line-height:1.6;color:var(--soma-navy);margin-top:auto}.soma-button-states{display:grid;gap:20px;width:min(100%,350px);margin-inline:auto}.soma-button-states figure{display:grid;gap:8px;margin:0}.soma-button-states figcaption{font-size:.6875rem;letter-spacing:.035em;text-transform:uppercase;color:var(--soma-navy)}.soma-card-stack{display:grid;gap:20px;align-content:center;flex:1;padding:20px 6px}.soma-card-stack img{width:100%;max-width:350px;margin-inline:auto;filter:drop-shadow(0 12px 16px #243b5312)}.soma-card-stack img:first-child{transform:rotate(-3deg)}.soma-card-stack img:last-child{transform:rotate(3deg)}.soma-option-stack{display:grid;gap:20px;width:100%;max-width:350px;margin:auto}.soma-navigation-stack{display:grid;gap:14px;justify-items:center;margin:auto;width:min(100%,390px)}.soma-navigation-stack img{border-radius:18px;background:white}.soma-navigation-stack span{color:#f2b28d;font-size:1.5rem}
+.soma-screen-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}.soma-screen-tile{position:relative;min-width:0;overflow:hidden;border-radius:28px;padding:32px;background:var(--soma-cream);margin:0;border:1px solid #243b5315}.soma-screen-tile figcaption{position:relative;z-index:1;margin-bottom:28px;max-width:440px}.soma-screen-tile figcaption>span{display:block;font-size:.75rem;margin-bottom:10px;color:var(--soma-navy)}.soma-screen-tile h3{font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.1;letter-spacing:-.04em;color:var(--soma-navy)}.soma-screen-tile figcaption p{font-size:.9375rem;line-height:1.6;color:var(--case-muted);margin-top:12px}.soma-screen-tile a{display:block;max-width:100%;min-width:0}.soma-device{display:block;width:min(100%,280px);height:auto;margin-inline:auto;border-radius:24px;box-shadow:0 14px 24px #243b5314}.soma-screen-onboarding{grid-column:span 5}.soma-screen-month{grid-column:span 7;background:var(--soma-mist)}.soma-screen-month .soma-device{margin-right:0}.soma-screen-consent{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:44px;max-height:490px;padding:48px;background:var(--soma-navy)}.soma-screen-consent figcaption>span,.soma-screen-consent h3,.soma-screen-consent figcaption p{color:white}.soma-screen-consent .soma-device{transform:translateY(70px)}.soma-ui-detail{position:absolute;z-index:2;overflow:hidden;border-radius:18px;box-shadow:0 14px 28px #243b5326;background:var(--soma-navy);pointer-events:none}.soma-detail-result{width:250px;height:108px;left:24px;bottom:118px;border:5px solid #ffffffaa}.soma-detail-result img{display:block;width:250px;max-width:none;height:auto;transform:translate(-5px,-116px)}
+.soma-screen-categories{grid-column:span 6;grid-row:span 2;background:var(--soma-navy)}.soma-screen-categories h3,.soma-screen-categories figcaption>span{color:white}.soma-screen-expense,.soma-screen-correct{grid-column:span 6}.soma-screen-expense{background:var(--soma-mist)}.soma-screen-correct{background:#fbe9dd}.soma-screen-crop{height:240px;max-width:320px!important;overflow:hidden;border-radius:24px 24px 0 0;margin:0 auto -32px;box-shadow:0 8px 24px #243b5314}.soma-screen-crop img{display:block;width:100%;height:auto}.soma-screen-correct .soma-screen-crop img{transform:translateY(-55px)}.soma-screen-planning{grid-column:span 7;background:#fbe9dd}.soma-screen-estimate{grid-column:span 5;background:var(--soma-mist)}.soma-planning-bento .soma-device{width:min(100%,280px)}
+.soma-splash{aspect-ratio:1/1.15;display:flex;flex-direction:column;justify-content:center;gap:0}.soma-motion-mark{width:140px;height:140px;overflow:visible;color:white}.soma-motion-word{width:112px;height:auto;filter:brightness(0) invert(1)}.soma-motion-caption{color:#fff!important;margin-top:12px;font-size:.9375rem!important}.soma-ring{fill:none;stroke:currentColor;stroke-width:40;stroke-linecap:round}.soma-dot{fill:currentColor;transform-box:fill-box;transform-origin:center}.soma-splash.has-motion .soma-ring{animation:soma-ring-draw 2000ms linear infinite;animation-play-state:paused}.soma-splash.has-motion .soma-dot{animation:soma-dot-show 2000ms ease-out infinite;animation-play-state:paused}.soma-splash.has-motion.is-running .soma-ring,.soma-splash.has-motion.is-running .soma-dot{animation-play-state:running}
+@keyframes soma-ring-draw{0%{stroke-dashoffset:82;opacity:1}28%,53%{stroke-dashoffset:0;opacity:1}56%,99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:82;opacity:0}}@keyframes soma-dot-show{0%,29%{opacity:0;transform:scale(.7)}35%,53%{opacity:1;transform:scale(1)}56%,100%{opacity:0;transform:scale(1)}}.soma-motion-control{margin-top:24px}
+@media(max-width:800px){.soma-csd,.soma-flow-grid{grid-template-columns:1fr}.soma-flow-grid ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.soma-flow-grid li+li::after{display:none}.soma-component-tile,.soma-screen-tile{padding:24px}.soma-component-tile h3,.soma-screen-tile h3{font-size:1.4rem}.soma-screen-consent{padding:32px;gap:24px}.soma-detail-result{width:200px;height:90px;left:12px;bottom:130px}.soma-detail-result img{width:205px;transform:translate(-5px,-96px)}.soma-screen-crop{margin-bottom:-24px}.soma-screen-month .soma-device{width:min(100%,240px)}}
+@media(max-width:550px){.soma-case .case-hero h1{font-size:clamp(2.1rem,8.5vw,3rem)}.soma-benchmark,.soma-component-bento,.soma-screen-bento{grid-template-columns:1fr}.soma-component-tile,.soma-screen-tile{grid-column:1;grid-row:auto}.soma-screen-consent{max-height:none;grid-template-columns:1fr;gap:0}.soma-screen-consent .soma-device{transform:none}.soma-screen-tile .soma-device,.soma-screen-month .soma-device{width:min(100%,265px);margin-inline:auto}.soma-detail-result{width:175px;height:76px;left:10px;bottom:160px}.soma-detail-result img{width:180px;transform:translate(-5px,-84px)}.soma-screen-crop{height:320px}.soma-flow-grid ol{grid-template-columns:1fr;gap:24px}.soma-flow-grid li+li::after{display:block}.soma-flow-grid>section,.soma-bench-card,.soma-csd>section{padding:24px}.soma-splash{aspect-ratio:1.2}.soma-cover{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){.soma-splash.has-motion .soma-ring,.soma-splash.has-motion .soma-dot{animation:none;opacity:1;stroke-dashoffset:0;transform:none}.soma-motion-control{display:none}}
+/* Recomposição do case SOMA para telas estreitas e ampliação de texto. */
+.case-soma>.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}
+.soma-case .case-facts>div,.soma-data-split>div{min-width:0}
+.soma-case .case-facts dd{max-width:100%;overflow-wrap:anywhere}
+.soma-data-split{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.soma-data-split span{overflow-wrap:anywhere}
+.soma-data-bars span{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px}
+.soma-data-dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:230px}
+.soma-data-dots i{width:100%;height:auto;aspect-ratio:1;max-width:28px}
+.soma-three>section>h3:first-child{margin-top:0}
+.soma-splash{min-height:300px;padding:24px 20px 64px;align-items:center}
+.soma-motion-mark{flex-shrink:0}.soma-motion-word{flex-shrink:0}
+.soma-motion-control.soma-replay{width:44px;height:44px;min-height:44px}
+@media(max-width:650px){
+ .soma-case .case-wide,.soma-case .case-reading{width:calc(100% - 32px)}
+ .soma-case .case-hero{padding-top:36px;padding-bottom:32px}
+ .soma-case .case-hero-description{margin-top:18px;line-height:1.65}
+ .soma-case .case-section{margin-top:56px}
+ .soma-case .case-intro{gap:24px;margin-top:16px}
+ .soma-case .case-copy{gap:16px}
+ .soma-case .case-copy h2,.soma-brand h2{font-size:clamp(1.65rem,6.5vw,2.1rem);line-height:1.2}
+ .soma-case .case-facts{gap:18px 16px}
+ .soma-case .case-facts dd{font-size:.8125rem;line-height:1.55;padding:6px 10px}
+ .soma-overview{margin-top:40px}.soma-case .case-summary-card{padding:22px}
+ .soma-space{margin-top:24px}
+ .soma-research,.soma-data-bento,.soma-benchmark,.soma-csd,.soma-flow-grid,.soma-component-bento,.soma-screen-bento,.soma-system{grid-template-columns:minmax(0,1fr);gap:16px}
+ .soma-data-card,.soma-component-tile,.soma-screen-tile{grid-column:1;grid-row:auto}
+ .soma-data-card,.soma-stat,.soma-bench-card,.soma-csd>section,.soma-flow-grid>section,.soma-three>section{padding:22px;border-radius:22px}
+ .soma-stat{gap:14px}.soma-stat>strong{font-size:2.75rem}
+ .soma-stat h3,.soma-data-card h3,.soma-component-tile h3{font-size:1.35rem;line-height:1.25}
+ .soma-data-card{gap:16px}.soma-data-card>p:not(.soma-small){font-size:.9375rem}
+ .soma-data-bars span{font-size:.875rem;line-height:1.55;gap:8px}
+ .soma-data-bars{gap:20px;margin-top:6px}
+ .soma-data-split{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+ .soma-data-split>div{padding:16px 12px}.soma-data-split span{font-size:.8125rem}
+ .soma-data-legend{gap:24px 16px}.soma-data-legend span{font-size:.875rem}
+ .soma-csd .soma-small{min-height:0}.soma-csd-letter{margin-bottom:18px}
+ .soma-flow-grid ol{grid-template-columns:1fr;gap:24px;margin-block:20px}
+ .soma-flow-grid li+li::after{display:block}.soma-flow-grid li{font-size:.875rem}
+ .soma-flow-branch{font-size:.875rem}.soma-flow-grid a{font-size:.875rem}
+ .soma-brand{padding:22px;gap:24px;border-radius:24px}
+ .soma-brand h2{margin-block:12px 16px}
+ .soma-splash{aspect-ratio:auto;min-height:300px;padding:26px 16px 70px;border-radius:20px}
+ .soma-motion-mark{width:112px;height:112px}.soma-motion-word{width:106px}
+ .soma-motion-caption{font-size:.875rem!important;margin-top:14px}
+ .soma-system>section{padding:22px;border-radius:22px;min-width:0}
+ .soma-swatches{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+ .soma-swatches>div{min-height:114px;padding:14px 12px;gap:18px;font-size:.75rem;overflow-wrap:anywhere}
+ .soma-type-aa{font-size:80px;margin-block:12px}.soma-scale{height:144px;gap:7px}
+ .soma-component-tile{padding:22px;gap:24px;border-radius:22px}
+ .soma-card-stack{padding:12px 6px;gap:22px}.soma-tile-note{font-size:.875rem}
+ .soma-button-states{gap:18px}.soma-button-states figcaption{font-size:.75rem}
+ .soma-screen-tile{padding:20px;border-radius:22px}
+ .soma-screen-tile figcaption{margin-bottom:24px}.soma-screen-tile h3{font-size:1.5rem;line-height:1.2}
+ .soma-screen-tile .soma-device,.soma-screen-month .soma-device,.soma-planning-bento .soma-device{width:min(100%,300px);margin-inline:auto}
+ .soma-screen-consent{grid-template-columns:1fr;max-height:none;gap:0}
+ .soma-screen-consent .soma-device{transform:none}.soma-ui-detail{display:none}
+ .soma-screen-crop{max-width:300px!important;height:300px;margin-bottom:-20px}
+ .soma-recovery{padding:22px;gap:26px;border-radius:24px}
+ .soma-recovery img{max-width:300px}.soma-three,.soma-decisions{gap:16px}
+ .soma-case .case-next{margin-top:56px}
+}
+@media(max-width:360px){
+ .soma-data-card,.soma-stat,.soma-bench-card,.soma-csd>section,.soma-flow-grid>section,.soma-component-tile{padding:20px}
+ .soma-screen-tile{padding:16px}.soma-screen-crop{margin-bottom:-16px}
+ .soma-data-card h3,.soma-stat h3{font-size:1.25rem}
+ .soma-data-split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .soma-case h3,.soma-case p,.soma-case li{overflow-wrap:break-word}
+}
+</style><link rel="icon" type="image/png" sizes="192x192" href="asset-imagens-favicon.png"><link rel="apple-touch-icon" href="asset-imagens-favicon.png"><meta name="theme-color" content="#2A428C"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="SOMA · Viviane Ambrosio"><meta property="og:description" content="SOMA: case de UX/UI de um aplicativo conceitual de finanças pessoais. Pesquisa, benchmarking, fluxos, design system e telas mobile de Viviane Ambrosio."><style>/* Ajustes finais, preservando os elementos e movimentos aprovados. */
+html{scroll-padding-bottom:120px}
+.dock{bottom:calc(var(--dock-bottom,24px) + env(safe-area-inset-bottom,0px))}
+@media(min-width:651px) and (max-width:1100px){
+ .hero{display:grid;grid-template-columns:270px minmax(0,1fr);align-items:center;min-height:max(720px,100svh);padding-bottom:100px}
+ .hero>.menu-glass-badge{grid-column:1;grid-row:1;align-self:start;position:relative;left:auto;top:auto;margin:0 0 0 24px}
+ .hero>.hero-stage{grid-column:2;grid-row:1;width:calc(100% - 40px);min-height:590px;margin:0 auto;padding-block:96px}
+ .hero-title{font-size:clamp(2.4rem,5.1vw,3.5rem)}
+ .hero .selection-cursor{top:auto;bottom:-42px}
+ .tool-pen{top:calc(50% + 145px)}
+}
+@media(max-width:650px){
+ .hero{display:grid;grid-template-columns:1fr;grid-template-areas:"heading" "badge";align-content:start;justify-items:center;gap:0;min-height:100svh;padding-bottom:120px}
+ .hero>.hero-stage{grid-area:heading;width:calc(100% - 40px);min-height:390px;margin:0;padding-block:88px 64px}
+ .hero>.menu-glass-badge{grid-area:badge;position:relative;top:auto;left:auto;align-self:start;margin:0 auto}
+ .hero-title{font-size:clamp(2.25rem,8vw,3rem)}
+ .tool-arrow{top:calc(50% - 132px)}
+ .collab-pink{top:calc(50% - 130px)}
+ .hero .selection-cursor{top:auto;bottom:-42px}
+ .tool-pen{top:calc(50% + 80px)}
+ .tool-text{top:calc(50% + 82px)}
+ .collab-lime{top:calc(50% + 115px)}
+}
+@media(max-height:500px) and (min-width:651px) and (max-width:1100px){.hero>.hero-stage{min-height:560px}}
+</style><link rel="canonical" href="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/soma/"><meta property="og:url" content="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/soma/"><meta property="og:image" content="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/asset-imagens-projetos-soma.webp"><meta name="twitter:card" content="summary_large_image"></head><body class="case-view case-compact case-soma"><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="case-topbar case-wide"><a class="case-back" href="#projetos">← Projetos</a></header>
+<main id="conteudo"><article class="case-article soma-case" aria-labelledby="case-title">
+ <header class="case-hero case-wide"><img class="case-emblem" src="asset-imagens-soma-simbolo.svg" width="256" height="256" alt="" data-case-reveal><p class="case-eyebrow" data-case-reveal>SOMA · <time datetime="2026">2026</time></p><h1 id="case-title" data-case-reveal>Seu dinheiro<br>faz sentido.</h1><p class="case-hero-description" data-case-reveal>Um aplicativo conceitual para reunir contas, entender os gastos do mês e planejar os próximos dias. O projeto reúne pesquisa, interface, protótipo e design system.</p></header>
+
+ <section class="case-intro case-reading soma-space"><div data-case-reveal><h2 class="case-eyebrow">O projeto</h2><p>SOMA é um projeto conceitual de finanças pessoais. A pesquisa buscou entender como as pessoas acompanham seus gastos e quais informações têm dificuldade de encontrar nos aplicativos dos bancos.</p><p>A proposta é reunir contas em um só lugar, mostrar os gastos por categoria e destacar as contas que ainda precisam ser pagas.</p></div><dl class="case-facts" data-case-reveal><div><dt>Minha participação</dt><dd>UX/UI Design</dd></div><div><dt>Entregas</dt><dd>Pesquisa · interface · protótipo</dd></div><div><dt>Plataforma</dt><dd>Aplicativo mobile</dd></div><div><dt>Período</dt><dd>Novembro–dezembro de 2026</dd></div></dl></section>
+<section class="case-overview case-wide soma-overview"><h2 class="case-divider" data-case-reveal><span>Visão geral do projeto</span></h2><div class="case-summary-grid">
+<section class="case-summary-card" data-case-reveal><span class="case-summary-icon" aria-hidden="true"><img src="asset-imagens-case-icons-desafio.svg" width="128" height="128" alt=""></span><h3>Desafio</h3><p>Entender as dificuldades de acompanhar o dinheiro e propor uma experiência que exija menos registros manuais.</p></section>
+<section class="case-summary-card" data-case-reveal><span class="case-summary-icon" aria-hidden="true"><img src="asset-imagens-case-icons-solucao.svg" width="128" height="128" alt=""></span><h3>Solução</h3><p>Reunir as contas, organizar os gastos por categoria e comparar o saldo com as contas a pagar. A pessoa pode conferir as movimentações e corrigir categorias.</p></section>
+<section class="case-summary-card" data-case-reveal><span class="case-summary-icon" aria-hidden="true"><img src="asset-imagens-case-icons-resultado.svg" width="128" height="128" alt=""></span><h3>Entrega atual</h3><p>Pesquisa, análise de concorrentes, matriz CSD, fluxos, telas de alta fidelidade e design system. O próximo passo é testar o protótipo com usuários.</p></section>
+</div></section>
+ <section class="case-section"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Ponto de partida</p><h2>O problema começa antes de abrir o aplicativo.</h2><p class="case-lead">Como ajudar pessoas a entender para onde foi o salário e encontrar um motivo para acompanhar as finanças, mesmo quando o mês não está bom?</p><p>O briefing levantou três questões: por que as pessoas deixam de usar métodos de controle, o que não conseguem entender nos extratos e se evitam consultar as finanças quando estão preocupadas. O questionário investigou esses comportamentos.</p></div><div class="soma-three case-wide soma-space"><section data-case-reveal><span class="soma-step">01</span><h3>Investigar o hábito</h3><p>O que as pessoas consultam, com que frequência e quais informações ainda ficam difíceis de encontrar.</p></section><section data-case-reveal><span class="soma-step">02</span><h3>Diminuir o esforço</h3><p>Reunir as informações automaticamente e permitir que a pessoa confira e corrija as categorias dos gastos.</p></section><section data-case-reveal><span class="soma-step">03</span><h3>Dar um próximo passo</h3><p>Permitir que a pessoa saia do resumo mensal para consultar categorias, parcelas ou contas a pagar.</p></section></div></section>
+ <section class="case-section" id="pesquisa"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Pesquisa quantitativa exploratória</p><h2>Consultar o banco não é o mesmo que compreender o mês.</h2><p>O formulário “Como você acompanha seu dinheiro?” reuniu <strong>6 respostas</strong>. As perguntas abordaram hábitos nos últimos 30 dias, uso de contas e cartões, dificuldades de compreensão e abandono de métodos.</p><p class="soma-note">Participaram seis pessoas, todas entre 25 e 34 anos. Os resultados descrevem esse grupo e ajudaram a definir o que explorar no protótipo.</p></div><div class="soma-research case-wide soma-space">
+ <section class="soma-stat soma-dark" data-case-reveal><strong>6 de 6</strong><h3>usaram o app ou site do banco</h3><p>Na última tentativa de entender o destino do dinheiro, todos começaram pela fatura do cartão.</p></section>
+ <section class="soma-stat" data-case-reveal><strong>5 de 6</strong><h3>movimentaram duas contas</h3><p>Cinco pessoas movimentaram duas contas nos últimos 30 dias; uma movimentou uma conta. Esse resultado motivou a proposta de reunir as informações em um só lugar.</p></section>
+ <section class="soma-stat soma-peach" data-case-reveal><strong>3 de 6</strong><h3>têm dificuldade com categorias</h3><p>Foi a dificuldade mais citada entre as opções da pergunta. Duas pessoas também relataram dificuldade para saber quanto do saldo está comprometido.</p></section>
+ <section class="soma-stat soma-mist" data-case-reveal><strong>3 de 4</strong><h3>citaram o registro manual</h3><p>Das quatro pessoas que pararam de usar um método de controle, três citaram o excesso de registros manuais como motivo.</p></section>
+ </div><div class="case-reading case-copy soma-space" data-case-reveal><h3>O que as respostas mostram</h3><p>Os participantes já consultam as finanças e conseguem entender parte ou a maior parte dos gastos. As dificuldades aparecem em tarefas específicas, como identificar as maiores categorias ou saber quanto do saldo está comprometido.</p><p>Ao perguntar se já evitaram consultar as finanças por preocupação, duas pessoas responderam “às vezes”, uma “raramente”, duas “nunca” e uma preferiu não responder. Esse comportamento apareceu no grupo, mas não foi comum a todos.</p></div><div class="case-reading case-copy soma-space" data-case-reveal><h3>Os hábitos por trás dos números.</h3><p>Cada card mostra quantas pessoas escolheram cada resposta.</p></div>
+<div class="soma-data-bento case-wide soma-space">
+ <section class="soma-data-card soma-data-frequency" data-case-reveal><p class="soma-small">Frequência de acompanhamento · 6 respostas</p><h3>Conferir o dinheiro<br>já faz parte da rotina.</h3><div class="soma-data-bars"><div><span>Algumas vezes por semana <b>3 de 6</b></span><i style="--bar:50%" aria-hidden="true"></i></div><div><span>Uma vez por semana <b>2 de 6</b></span><i style="--bar:33.33%" aria-hidden="true"></i></div><div><span>Todos ou quase todos os dias <b>1 de 6</b></span><i style="--bar:16.67%" aria-hidden="true"></i></div></div></section>
+ <section class="soma-data-card soma-data-credit" data-case-reveal><p class="soma-small">Cartões de crédito · 6 respostas</p><strong class="soma-data-number">4 de 6</strong><h3>tiveram gastos ou parcelas<br>em um cartão.</h3><div class="soma-data-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="is-peach"></i><i class="is-peach"></i></div><p>As outras duas pessoas utilizaram dois cartões.</p></section>
+ <section class="soma-data-card soma-data-abandon" data-case-reveal><p class="soma-small">Continuidade dos métodos · 6 respostas</p><h3>Parar nem sempre<br>é abandonar de vez.</h3><div class="soma-data-legend"><div><strong>3</strong><span>Deixaram de usar</span></div><div><strong>1</strong><span>Parou e voltou</span></div><div><strong>1</strong><span>Continua usando</span></div><div><strong>1</strong><span>Nunca utilizou um método assim</span></div></div></section>
+ <section class="soma-data-card soma-data-base" data-case-reveal><p class="soma-small">Motivos para parar · 4 respostas consideradas</p><h3>O esforço manual<br>aparece em primeiro plano.</h3><div class="soma-data-split"><div><strong>3</strong><span>Registro manual</span></div><div><strong>1</strong><span>Dificuldade de compreensão</span></div></div><p>Cinco pessoas responderam essa pergunta, mas uma informou que não havia parado de usar seu método. Para analisar os motivos da interrupção, foram consideradas as outras quatro respostas.</p></section>
+ <section class="soma-data-card soma-data-trigger" data-case-reveal><p class="soma-small">O que leva a consultar · 6 respostas</p><h3>Planejar o mês ou avaliar<br>uma compra leva à consulta.</h3><div class="soma-data-bars"><div><span>Planejar os próximos dias ou o mês <b>3 de 6</b></span><i style="--bar:50%" aria-hidden="true"></i></div><div><span>Decidir se pode fazer uma compra <b>2 de 6</b></span><i style="--bar:33.33%" aria-hidden="true"></i></div><div><span>Chegar o dia reservado para se organizar <b>1 de 6</b></span><i style="--bar:16.67%" aria-hidden="true"></i></div></div></section>
+ <section class="soma-data-card soma-data-limits" data-case-reveal><p class="soma-small">Compreensão dos gastos · 6 respostas</p><h3>Quanto conseguiram entender<br>sobre o destino do dinheiro?</h3><div class="soma-data-bars"><div><span>Entenderam a maior parte <b>4 de 6</b></span><i style="--bar:66.67%" aria-hidden="true"></i></div><div><span>Entendeu completamente <b>1 de 6</b></span><i style="--bar:16.67%" aria-hidden="true"></i></div><div><span>Entendeu apenas uma parte <b>1 de 6</b></span><i style="--bar:16.67%" aria-hidden="true"></i></div></div></section>
+</div>
+</section>
+<section class="case-section" id="benchmarking">
+ <div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Benchmarking</p><h2>O que já existe.<br>Onde concentrar a proposta.</h2><p>O benchmarking comparou Nubank, Mobills, Organizze e Minhas Economias. A comparação observou como cada produto reúne contas, organiza os gastos e reduz o trabalho de registrar informações.</p></div>
+ <div class="soma-benchmark case-wide soma-space">
+  <section class="soma-bench-card" data-case-reveal><span class="soma-bench-monogram">Nu</span><h3>Nubank</h3><p class="soma-bench-label">Acompanhamento dentro do banco</p><p>Resumo de gastos, histórico, saldos, cartões e informações de outras instituições, junto às ações de pagamento.</p><div><strong>Decisão para o SOMA</strong><p>Reunir as movimentações de diferentes contas em uma visão mensal.</p></div></section>
+  <section class="soma-bench-card" data-case-reveal><span class="soma-bench-monogram">Mo</span><h3>Mobills</h3><p class="soma-bench-label">Planejamento e múltiplas formas de registrar</p><p>Receitas, despesas, orçamentos, metas, gráficos e sincronização; também foi identificada interação pelo WhatsApp no plano PRO.</p><div><strong>Decisão para o SOMA</strong><p>Usar a importação de dados para reduzir os registros manuais, mantendo o resumo mensal simples.</p></div></section>
+  <section class="soma-bench-card" data-case-reveal><span class="soma-bench-monogram">Or</span><h3>Organizze</h3><p class="soma-bench-label">Controle manual e conexão bancária</p><p>Categorias, subcategorias, limites, alertas e relatórios combinados à importação e à conferência de movimentações.</p><div><strong>Decisão para o SOMA</strong><p>Permitir a correção de uma categoria no detalhe do gasto, mesmo quando a movimentação foi importada.</p></div></section>
+  <section class="soma-bench-card" data-case-reveal><span class="soma-bench-monogram">Me</span><h3>Minhas Economias</h3><p class="soma-bench-label">Organização pessoal e familiar</p><p>Contas, cartões, categorias, orçamento, objetivos, alertas e identificação de membros para acompanhar finanças próximas.</p><div><strong>Decisão para o SOMA</strong><p>Começar pela organização individual: entender o mês e consultar as próximas contas a pagar.</p></div></section>
+ </div>
+ <div class="case-reading case-copy soma-space" data-case-reveal><h3>A oportunidade não era criar mais um extrato.</h3><p>A conexão bancária já estava presente em diferentes produtos analisados. Por isso, a proposta do SOMA foi reunir três pontos: resumo do mês, categorias que podem ser corrigidas e uma previsão de contas a pagar com o cálculo explicado.</p><p class="soma-source-note">A análise de concorrentes ajudou a definir as prioridades do projeto. <a href="https://www.figma.com/design/R4hxFcO4iPVdQnwRmlykTa/App-Financeiro?node-id=0-1" target="_blank" rel="noopener">Ver análise completa</a>.</p></div>
+</section>
+
+<section class="case-section" id="matriz-csd"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Síntese da investigação · Matriz CSD</p><h2>Separar o que sabemos<br>do que ainda precisa de teste.</h2><p>A matriz CSD organiza a pesquisa em três grupos: o que foi observado nas respostas, o que foi levantado como hipótese e o que ainda precisa ser investigado. Os arquivos originais usam Lastro, nome inicial do projeto antes de SOMA.</p></div>
+ <div class="soma-csd case-wide soma-space">
+  <section data-case-reveal><span class="soma-csd-letter">C</span><h3>Certezas</h3><p class="soma-small">Observadas no grupo pesquisado</p><ul><li>6 de 6 usam app/site do banco e consultam as finanças ao menos semanalmente.</li><li>6 de 6 começaram pela fatura ao tentar entender o destino do dinheiro.</li><li>5 de 6 movimentaram duas contas.</li><li>3 das 4 pessoas que interromperam um método citaram o esforço de registrar informações manualmente.</li></ul></section>
+  <section data-case-reveal><span class="soma-csd-letter">S</span><h3>Suposições</h3><p class="soma-small">Interpretações para orientar o protótipo</p><ul><li>Reunir contas pode facilitar a leitura do mês.</li><li>Importar e corrigir categorias pode reduzir a manutenção.</li><li>Mostrar o saldo junto às contas a pagar pode ajudar a planejar os próximos dias.</li><li>Planejar os próximos dias pode oferecer um motivo para voltar.</li></ul></section>
+  <section data-case-reveal><span class="soma-csd-letter">D</span><h3>Dúvidas</h3><p class="soma-small">Questões que permanecem em aberto</p><ul><li>O que precisa aparecer primeiro no resumo?</li><li>Como mostrar compras no cartão e pagamento da fatura sem contar a mesma despesa duas vezes?</li><li>Quais controles dão confiança para conectar o banco?</li><li>O que faria a pessoa voltar na segunda semana?</li></ul></section>
+ </div><div class="case-reading soma-space" data-case-reveal><a class="soma-source-link" href="asset-imagens-soma-csd-original.webp" target="_blank" rel="noopener">Ver matriz CSD original</a></div>
+</section>
+<section class="case-section" id="fluxos"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Arquitetura da experiência</p><h2>Três fluxos.<br>Um caminho para continuar.</h2><p>Os três fluxos mostram como conectar uma conta, consultar os gastos e planejar os próximos dias. Também incluem o que acontece quando a pessoa cancela uma etapa ou encontra um erro.</p></div>
+ <div class="soma-flow-grid case-wide soma-space">
+  <section data-case-reveal><span class="soma-flow-number">01</span><h3>Conectar banco</h3><ol><li>Entender a proposta e os dados</li><li>Selecionar o banco</li><li>Revisar o compartilhamento</li><li>Autorizar no ambiente do banco</li><li>Importar os dados e abrir o resumo mensal</li></ol><p class="soma-flow-branch"><strong>Se cancelar ou falhar:</strong> explicar o estado, permitir tentar novamente ou continuar depois. Se a autorização for cancelada, a conta não aparece como conectada.</p><a href="asset-imagens-soma-fluxo-conectar.webp" target="_blank" rel="noopener">Ver fluxo completo</a></section>
+  <section data-case-reveal><span class="soma-flow-number">02</span><h3>Mês e categorias</h3><ol><li>Atualizar ou consultar dados anteriores</li><li>Entender o resumo do mês</li><li>Explorar categorias, cartão ou contas</li><li>Abrir uma movimentação</li><li>Conferir e corrigir a categoria</li></ol><p class="soma-flow-branch"><strong>Ao salvar:</strong> recalcular o resumo por categoria. Em caso de erro, preservar a seleção para retomar a edição.</p><a href="asset-imagens-soma-fluxo-mes.webp" target="_blank" rel="noopener">Ver fluxo completo</a></section>
+  <section data-case-reveal><span class="soma-flow-number">03</span><h3>Aviso e planejamento</h3><ol><li>Verificar se os dados estão atualizados</li><li>Verificar se o saldo cobre as próximas contas</li><li>Respeitar a autorização de notificações</li><li>Explicar os valores e o cálculo</li><li>Consultar contas ou movimentações</li></ol><p class="soma-flow-branch"><strong>Antes de estimar:</strong> confirmar os dados disponíveis. A regra para exibir o alerta ainda precisa ser definida e testada.</p><a href="asset-imagens-soma-fluxo-aviso.webp" target="_blank" rel="noopener">Ver fluxo completo</a></section>
+ </div><p class="soma-source-note case-reading soma-space" data-case-reveal>Os mapas descrevem a navegação proposta para o protótipo. A integração com os bancos, a autenticação e as regras finais de cálculo ainda precisam de implementação. <a href="https://www.figma.com/board/oTt2S77WH6jk0qhktaJLKH/Fluxo-e-matriz-CSD---SOMA?node-id=0-1" target="_blank" rel="noopener">Abrir o FigJam</a>.</p>
+</section>
+
+ <section class="case-section"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Da evidência à decisão</p><h2>Menos trabalho para organizar.<br>Mais contexto para decidir.</h2></div><div class="soma-decisions case-wide soma-space"><section data-case-reveal><span>01 · Informações distribuídas</span><h3>Reunir sem tirar o controle</h3><p>Antes de conectar uma conta, a pessoa vê quais dados serão compartilhados. A autorização acontece no aplicativo do banco, e é possível deixar essa etapa para depois.</p></section><section data-case-reveal><span>02 · Categorias pouco claras</span><h3>Do resumo à movimentação</h3><p>A partir do resumo mensal, a pessoa consulta uma categoria e abre o detalhe do gasto. Se a classificação estiver errada, pode corrigi-la sem alterar o valor ou a origem da movimentação.</p></section><section data-case-reveal><span>03 · Planejamento recorrente</span><h3>Explicar o que vem pela frente</h3><p>O aviso compara o saldo disponível com as contas a pagar. A tela explica o cálculo e informa quais dados ficaram de fora.</p></section></div></section>
+ <section class="case-section soma-brand case-wide" data-case-reveal><div><p class="case-eyebrow">Identidade em movimento</p><h2>Uma marca que se forma<br>a cada novo ciclo.</h2><p>A identidade da SOMA combina azul profundo, formas arredondadas e uma linguagem próxima para apresentar a organização financeira de forma acolhedora. A animação do símbolo leva essa identidade à abertura do aplicativo.</p></div><div class="soma-splash" aria-label="Símbolo animado da marca SOMA"><svg class="soma-motion-mark" viewBox="0 0 256 256" aria-hidden="true"><path class="soma-ring" transform="translate(47.99976 48.00016)" pathLength="100" stroke-dasharray="100" d="M 159.89024 75.80984 C 160.73769 91.96734 156.66602 108.00207 148.21257 121.7978 C 139.75912 135.59353 127.32126 146.50181 112.5405 153.08299 C 97.75973 159.66418 81.33084 161.60894 65.42203 158.66058 C 49.51322 155.71223 34.87229 148.00936 23.43151 136.56857 C 11.99072 125.12779 4.28786 110.48687 1.33951 94.57806 C -1.60884 78.66925 .33590 62.24035 6.91709 47.45958 C 13.49827 32.67882 24.40656 20.24096 38.20229 11.78752 C 51.99802 3.33407 68.03275 -.73761 84.19025 .10984"/><circle class="soma-dot" cx="195.88" cy="60.12" r="24"/></svg><img class="soma-motion-word" src="asset-imagens-soma-logo.svg" alt="soma" width="499" height="256"><p class="soma-motion-caption">Seu dinheiro faz sentido.</p><button class="soma-replay soma-motion-control" type="button" aria-label="Pausar animação" aria-pressed="false"><svg class="soma-pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="soma-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.5v11l8-5.5z"/></svg><span class="soma-control-tip" aria-hidden="true">Pausar animação</span></button></div></section>
+ <section class="case-section"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Design system</p><h2>Consistência para acompanhar cada decisão.</h2><p>O design system define as cores, a tipografia Inter, os espaçamentos e os componentes usados nas telas. Essas regras mantêm botões, listas e mensagens consistentes ao longo da experiência.</p></div><div class="soma-system case-wide soma-space">
+ <section class="soma-system-colors" data-case-reveal><h3>Cores com uma função</h3><div class="soma-swatches"><div style="--swatch:#243B53;--swatch-ink:white"><strong>Azul profundo</strong><span>#243B53</span></div><div style="--swatch:#F7F3EB"><strong>Creme</strong><span>#F7F3EB</span></div><div style="--swatch:#F2B28D"><strong>Damasco</strong><span>#F2B28D</span></div><div style="--swatch:#DCE6EF"><strong>Azul névoa</strong><span>#DCE6EF</span></div><div style="--swatch:#252A30;--swatch-ink:white"><strong>Grafite</strong><span>#252A30</span></div></div></section>
+ <section class="soma-type" data-case-reveal><span>Tipografia · Inter</span><strong class="soma-type-aa">Aa</strong><h3>Hierarquia que destaca o essencial.</h3><p>Tela 28/34 · Card 18/24<br>Corpo 16/24 · Legenda 12/16</p><div class="soma-value"><small>Valor em destaque · 36/42</small><strong>R$ 1.200</strong></div></section>
+ <section class="soma-tokens" data-case-reveal><span>Espaçamento e forma</span><h3>Uma escala simples.<br>Várias possibilidades.</h3><div class="soma-scale" aria-label="Escala de espaçamento em pixels"><i style="--space:4">4</i><i style="--space:8">8</i><i style="--space:12">12</i><i style="--space:16">16</i><i style="--space:20">20</i><i style="--space:24">24</i><i style="--space:32">32</i></div><p>Respiros de 20–24 px nas telas e raios de 8, 16, 20 e 24 px, além de pílulas.</p></section>
+ </div>
+<div class="soma-component-bento case-wide soma-space" aria-label="Componentes e estados do design system SOMA">
+ <section class="soma-component-tile soma-tile-buttons" data-case-reveal><div class="soma-tile-heading"><p class="soma-small">Ações · Tipo × estado</p><h3>Uma ação.<br>Respostas diferentes.</h3></div><div class="soma-button-states"><figure><img src="asset-imagens-soma-btn-default.webp" width="350" height="52" alt="Botão primário SOMA no estado padrão"><figcaption>Padrão</figcaption></figure><figure><img src="asset-imagens-soma-btn-pressed.webp" width="350" height="52" alt="Botão primário SOMA pressionado"><figcaption>Pressionado</figcaption></figure><figure><img src="asset-imagens-soma-btn-disabled.webp" width="350" height="52" alt="Botão primário SOMA desabilitado"><figcaption>Desabilitado</figcaption></figure></div><p class="soma-tile-note">O mesmo componente comunica disponibilidade e resposta ao toque.</p></section>
+ <section class="soma-component-tile soma-tile-cards" data-case-reveal><div class="soma-tile-heading"><p class="soma-small">Superfícies</p><h3>Hierarquia também é cor.</h3></div><div class="soma-card-stack"><img src="asset-imagens-soma-card-blue.webp" width="350" height="86" alt="Card SOMA com fundo azul profundo"><img src="asset-imagens-soma-card-white.webp" width="350" height="88" alt="Card SOMA com fundo branco"></div><p class="soma-tile-note">Fundos claros para leitura; azul profundo para os destaques.</p></section>
+ <section class="soma-component-tile soma-tile-selection" data-case-reveal><div class="soma-tile-heading"><p class="soma-small">Escolha</p><h3>A seleção fica explícita.</h3></div><div class="soma-option-stack"><img src="asset-imagens-soma-selection-off.webp" width="350" height="52" alt="Opção SOMA não selecionada"><img src="asset-imagens-soma-selection-on.webp" width="350" height="52" alt="Opção SOMA selecionada, com indicador marcado"></div></section>
+ <section class="soma-component-tile soma-tile-navigation" data-case-reveal><div class="soma-tile-heading"><p class="soma-small">Orientação</p><h3>O contexto acompanha a navegação.</h3></div><div class="soma-navigation-stack"><img src="asset-imagens-soma-nav-month.webp" width="390" height="88" alt="Barra de navegação com a aba Mês ativa"><span aria-hidden="true">↓</span><img src="asset-imagens-soma-nav-spend.webp" width="390" height="88" alt="Barra de navegação com a aba Gastos ativa"></div></section>
+ <section class="soma-component-tile soma-tile-lists" data-case-reveal><div class="soma-tile-heading"><p class="soma-small">Informação e continuidade</p><h3>Um padrão, dois destinos.</h3></div><div class="soma-option-stack"><img src="asset-imagens-soma-list-value.webp" width="350" height="72" alt="Item de lista com valor financeiro à direita"><img src="asset-imagens-soma-list-chevron.webp" width="350" height="72" alt="Item de lista com indicador de navegação à direita"></div></section>
+ <section class="soma-component-tile soma-tile-controls" data-case-reveal><div class="soma-tile-heading"><p class="soma-small">Consulta</p><h3>Encontrar e mudar o período.</h3></div><div class="soma-option-stack"><img src="asset-imagens-soma-search.webp" width="350" height="50" alt="Campo de busca SOMA"><img src="asset-imagens-soma-month-picker.webp" width="350" height="48" alt="Seletor de mês SOMA com controles anterior e próximo"></div></section>
+</div>
+
+</section>
+<section class="case-section"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Telas HiFi · V3</p><h2>Da descoberta<br>à clareza do mês.</h2><p>As telas destacam os valores do mês e oferecem acesso às categorias, aos cartões e às contas a pagar. Cada etapa apresenta as informações necessárias para a pessoa decidir como continuar.</p></div>
+ <div class="soma-screen-bento case-wide soma-space">
+  <figure class="soma-screen-tile soma-screen-onboarding" data-case-reveal><figcaption><span>01 · Primeiro contato</span><h3>Entender antes<br>de conectar.</h3></figcaption><a href="asset-imagens-soma-onboarding.webp" target="_blank" rel="noopener" aria-label="Ver tela completa de onboarding"><img class="soma-device" src="asset-imagens-soma-onboarding.webp" width="390" height="844" alt="Onboarding SOMA mostrando a proposta do produto" loading="lazy"></a></figure>
+  <figure class="soma-screen-tile soma-screen-month" data-case-reveal><figcaption><span>02 · Visão geral</span><h3>O mês em perspectiva.</h3><p>Resultado, entradas e despesas organizam o primeiro olhar.</p></figcaption><a href="asset-imagens-soma-mes.webp" target="_blank" rel="noopener" aria-label="Ver tela completa Seu mês"><img class="soma-device" src="asset-imagens-soma-mes.webp" width="390" height="844" alt="Tela Seu mês com resumo financeiro e atalhos" loading="lazy"></a><div class="soma-ui-detail soma-detail-result" aria-hidden="true"><img src="asset-imagens-soma-mes.webp" width="390" height="844" alt="" loading="lazy"></div></figure>
+  <figure class="soma-screen-tile soma-screen-consent" data-case-reveal><figcaption><span>03 · Consentimento</span><h3>O compartilhamento<br>precisa ser compreensível.</h3><p>A pessoa revisa os dados antes de continuar no banco. A interface explica que a SOMA não recebe sua senha bancária.</p></figcaption><a href="asset-imagens-soma-banco.webp" target="_blank" rel="noopener" aria-label="Ver tela completa de revisão da conexão"><img class="soma-device" src="asset-imagens-soma-banco.webp" width="390" height="844" alt="Revisão da conexão bancária com a relação de dados compartilhados" loading="lazy"></a></figure>
+ </div></section>
+<section class="case-section"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Compreender e revisar</p><h2>Do panorama<br>ao lançamento.</h2><p>O gráfico mostra quais categorias concentram as despesas. Ao abrir um gasto, a pessoa confere sua origem e pode mudar a categoria sem alterar o valor da movimentação.</p></div>
+ <div class="soma-screen-bento soma-analysis-bento case-wide soma-space">
+  <figure class="soma-screen-tile soma-screen-categories" data-case-reveal><figcaption><span>04 · Análise</span><h3>O que mais pesa<br>nas despesas?</h3></figcaption><a href="asset-imagens-soma-categorias.webp" target="_blank" rel="noopener" aria-label="Ver tela completa Gastos por categoria"><img class="soma-device" src="asset-imagens-soma-categorias.webp" width="390" height="844" alt="Análise de gastos por categoria com gráfico e valores" loading="lazy"></a></figure>
+  <figure class="soma-screen-tile soma-screen-expense" data-case-reveal><figcaption><span>05 · Conferência do gasto</span><h3>Conferir de onde veio.</h3><p>Valor, estabelecimento e categoria no mesmo contexto.</p></figcaption><a class="soma-screen-crop" href="asset-imagens-soma-gasto.webp" target="_blank" rel="noopener" aria-label="Ver tela completa de detalhe do gasto"><img src="asset-imagens-soma-gasto.webp" width="390" height="844" alt="Recorte do detalhe de um gasto na interface SOMA" loading="lazy"></a></figure>
+  <figure class="soma-screen-tile soma-screen-correct" data-case-reveal><figcaption><span>06 · Controle</span><h3>Revisar sem recomeçar.</h3><p>Uma classificação pode ser corrigida na própria jornada.</p></figcaption><a class="soma-screen-crop" href="asset-imagens-soma-corrigir.webp" target="_blank" rel="noopener" aria-label="Ver tela completa Corrigir categoria"><img src="asset-imagens-soma-corrigir.webp" width="390" height="844" alt="Recorte da seleção de categoria de um gasto" loading="lazy"></a></figure>
+ </div></section>
+<section class="case-section"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Planejamento e confiança</p><h2>O aviso mostra a situação.<br>O cálculo explica o porquê.</h2><p>O resultado do mês mostra a diferença entre entradas e despesas. Já o planejamento compara o saldo nas contas com os pagamentos previstos. A estimativa não inclui renda futura nem gastos que ainda não foram informados.</p></div>
+ <div class="soma-screen-bento soma-planning-bento case-wide soma-space">
+  <figure class="soma-screen-tile soma-screen-planning" data-case-reveal><figcaption><span>07 · Próximos dias</span><h3>Um convite a planejar.</h3><p>Linguagem direta, sem julgamento, com uma ação possível.</p></figcaption><a href="asset-imagens-soma-planejar.webp" target="_blank" rel="noopener" aria-label="Ver tela completa de planejamento"><img class="soma-device" src="asset-imagens-soma-planejar.webp" width="390" height="844" alt="Aviso com saldo, contas a pagar e diferença estimada" loading="lazy"></a></figure>
+  <figure class="soma-screen-tile soma-screen-estimate" data-case-reveal><figcaption><span>08 · Transparência</span><h3>A conta não fica escondida.</h3></figcaption><a href="asset-imagens-soma-estimativa.webp" target="_blank" rel="noopener" aria-label="Ver tela completa da estimativa"><img class="soma-device" src="asset-imagens-soma-estimativa.webp" width="390" height="844" alt="Explicação do cálculo e dos limites da estimativa financeira" loading="lazy"></a></figure>
+ </div><p class="soma-note case-reading soma-space" data-case-reveal>Valores e nomes das interfaces são ilustrativos do protótipo. Clique nas telas para consultar cada interface completa.</p></section>
+
+ <section class="case-section soma-recovery case-wide" data-case-reveal><div class="case-copy"><p class="case-eyebrow">Estados e recuperação</p><h2>Quando algo falha,<br>a orientação continua.</h2><p>O protótipo inclui telas para conexão cancelada, ausência de movimentações e falhas ao atualizar ou salvar dados. Cada mensagem explica o problema e oferece uma ação para continuar.</p><p>Se a atualização falhar, a tela informa quando os dados foram atualizados pela última vez. Se uma alteração de categoria não for salva, a escolha é mantida para uma nova tentativa.</p></div><img src="asset-imagens-soma-erro.webp" width="390" height="844" alt="Estado de falha de atualização com mensagem e opção de tentar novamente" loading="lazy"></section>
+ <section class="case-section"><div class="case-reading case-copy" data-case-reveal><p class="case-eyebrow">Aprendizados e próximos passos</p><h2>O projeto entrega uma proposta.<br>A validação vem a seguir.</h2><p>A pesquisa ajudou a escolher o foco da interface: reunir contas, facilitar a leitura dos gastos e explicar os próximos compromissos. Também mostrou que os participantes têm dificuldades diferentes e que a solução precisa ser testada antes de avaliar seus resultados.</p></div><div class="soma-three case-wide soma-space"><section data-case-reveal><h3>Separar evidência de hipótese</h3><p>As respostas ajudaram a priorizar o protótipo. Para saber se ele facilita a organização e incentiva o retorno ao aplicativo, será necessário acompanhar seu uso.</p></section><section data-case-reveal><h3>Validar os fluxos principais</h3><p>Observar se as pessoas conseguem simular a conexão de uma conta, encontrar a maior categoria de gastos e corrigir uma classificação sem ajuda.</p></section><section data-case-reveal><h3>Testar a compreensão</h3><p>Verificar se a pessoa distingue o resultado do mês, o saldo nas contas e a previsão de contas a pagar. Incluir participantes de outras idades na próxima etapa.</p></section></div></section>
+<aside class="case-next" aria-label="Próximo projeto" data-case-reveal>
+     <a href="triagem-com-ia/" class="case-next-link" aria-label="Próximo projeto, Triagem com IA. Ver projeto.">
+      <span class="case-next-track" aria-hidden="true"><span class="case-next-group"><span class="case-next-unit">
+     <span class="case-next-title">Próximo projeto</span>
+     <span class="case-next-preview">
+      <img src="asset-imagens-projetos-triagem-com-ia.webp" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+      <span class="case-next-name">Triagem com IA</span>
+     </span>
+    </span><span class="case-next-unit">
+     <span class="case-next-title">Próximo projeto</span>
+     <span class="case-next-preview">
+      <img src="asset-imagens-projetos-triagem-com-ia.webp" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+      <span class="case-next-name">Triagem com IA</span>
+     </span>
+    </span></span><span class="case-next-group"><span class="case-next-unit">
+     <span class="case-next-title">Próximo projeto</span>
+     <span class="case-next-preview">
+      <img src="asset-imagens-projetos-triagem-com-ia.webp" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+      <span class="case-next-name">Triagem com IA</span>
+     </span>
+    </span><span class="case-next-unit">
+     <span class="case-next-title">Próximo projeto</span>
+     <span class="case-next-preview">
+      <img src="asset-imagens-projetos-triagem-com-ia.webp" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+      <span class="case-next-name">Triagem com IA</span>
+     </span>
+    </span></span></span>
+     </a>
+    </aside>
+</article>
+<section class="contact" id="contato" aria-label="Contato"><div class="wrap"><footer class="footer footer-reference"><div class="contact-scene" aria-labelledby="contato-titulo">
+ <img class="contact-meadow" src="asset-imagens-campo-rodape.webp" width="1819" height="576" alt="" loading="lazy">
+ <div class="contact-title-stage">
+  <h2 id="contato-titulo" class="contact-title">Vamos criar<br>algo <span class="selected-word">juntos<i class="handle h-tl" aria-hidden="true"></i><i class="handle h-tr" aria-hidden="true"></i><i class="handle h-bl" aria-hidden="true"></i><i class="handle h-br" aria-hidden="true"></i></span></h2>
+  <span class="contact-cursor contact-cursor-ideas" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m7 4 20 13-10 2-5 9L7 4Z" fill="currentColor" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg><span>Novas ideias</span></span>
+  <span class="contact-cursor contact-cursor-collab" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m7 4 20 13-10 2-5 9L7 4Z" fill="currentColor" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg><span>Colaboração</span></span>
+  <span class="contact-sticker contact-sticker-spark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m17 3 3.5 9L29 16l-8.5 3.5L17 29l-3.5-9.5L5 16l8.5-4L17 3Z"/><path d="m5 2 1.5 3.5L10 7 6.5 8.5 5 12 3.5 8.5 0 7l3.5-1.5L5 2Z"/></svg></span>
+  <span class="contact-sticker contact-sticker-heart" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27 5.5 16.8C-2 9.3 8 1.5 16 10c8-8.5 18-.7 10.5 6.8L16 27Z"/></svg></span>
+ </div>
+ <div class="contact-scene-top">
+  <button class="contact-chat" type="button" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog" hidden>
+   <span class="chat-label">Vamos conversar</span>
+   <span class="chat-label-hover" aria-hidden="true">Vamos conversar</span>
+   <span class="chat-ripple chat-ripple-one" aria-hidden="true"></span>
+   <span class="chat-ripple chat-ripple-two" aria-hidden="true"></span>
+   <span class="chat-ripple chat-ripple-three" aria-hidden="true"></span>
+  </button>
+ </div>
+ <noscript><a class="contact-nojs" href="mailto:vivianeambrosio99@gmail.com">vivianeambrosio99@gmail.com</a></noscript>
+</div>
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title" aria-describedby="contact-dialog-intro">
+ <div class="contact-window-bar"><span class="contact-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="contact-window-address">Contato</span><button class="contact-close" type="button" aria-label="Fechar contato" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <div class="contact-dialog-body">
+  <h2 id="contact-dialog-title">Vamos conversar</h2>
+  <p id="contact-dialog-intro">Sobre um projeto, uma oportunidade ou uma nova ideia.</p>
+  <div class="contact-dialog-info">
+   <span class="contact-email-label">E-mail</span>
+   <div class="contact-email-row">
+    <button class="contact-copy-email" type="button" aria-label="Copiar vivianeambrosio99@gmail.com">
+     <span class="contact-email-address">vivianeambrosio99@gmail.com</span>
+     <svg class="contact-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+     <svg class="contact-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+    </button>
+    <span class="contact-copy-status" role="status" aria-live="polite"></span>
+   </div>
+   <a class="contact-linkedin" href="https://www.linkedin.com/in/vivianeambrosio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Viviane Ambrosio, abre em nova aba"><span class="contact-linkedin-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="3" height="11" rx=".7"/><circle cx="5.5" cy="5.5" r="1.5"/><path d="M11 20V9h3v1.6c1.7-2.6 6-2.2 6 2.8V20h-3v-6.1c0-2.5-3-2.5-3 0V20Z"/></svg></span></a>
+  </div>
+  <form class="contact-form">
+   <div class="contact-field"><label for="contact-name">Seu nome <span aria-hidden="true">*</span></label><input id="contact-name" name="name" autocomplete="name" required maxlength="120"></div>
+   <div class="contact-field"><label for="contact-email">Seu e-mail <span aria-hidden="true">*</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+   <div class="contact-field"><label for="contact-message">Mensagem <span aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows="2" placeholder="Me conte o que você tem em mente" required maxlength="4000"></textarea></div>
+   <p class="contact-form-note" id="contact-form-note">A mensagem abre no seu aplicativo de e-mail.</p>
+   <button class="contact-send" type="submit" aria-describedby="contact-form-note">Preparar e-mail <span aria-hidden="true">↗</span></button>
+  </form>
+ </div>
+</dialog>
+
+ <a class="footer-brand" href="#inicio" aria-label="Viviane Ambrosio, voltar ao início"><img src="asset-imagens-logo-viviane.svg" width="1060" height="353" alt="Viviane Ambrosio"></a>
+ <nav class="footer-socials" aria-label="Links profissionais e contato">
+  <a class="footer-social" href="https://www.linkedin.com/in/vivianeambrosio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Viviane Ambrosio, abre em nova aba"><span class="footer-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="3" height="11" rx=".7"/><circle cx="5.5" cy="5.5" r="1.5"/><path d="M11 20V9h3v1.6c1.7-2.6 6-2.2 6 2.8V20h-3v-6.1c0-2.5-3-2.5-3 0V20Z"/></svg></span><span class="footer-social-label">LinkedIn</span></a>
+  <a class="footer-social" href="https://drive.google.com/file/d/1BlDzRlvZXkuJ-yNA1DOWm04JmnaxnN4z/view?usp=sharing" target="_blank" rel="noopener" aria-label="Abrir currículo de Viviane Ambrosio"><span class="footer-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></span><span class="footer-social-label">Currículo</span></a>
+  <a class="footer-social footer-contact" href="mailto:vivianeambrosio99@gmail.com" aria-label="Enviar e-mail para Viviane Ambrosio"><span class="footer-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg></span><span class="footer-social-label">Contato</span></a>
+ </nav>
+</footer>
+</div></section></main><nav class="dock" aria-label="Navegação principal"><a href="#inicio"><span class="dock-icon"><img src="asset-imagens-inicio.svg" width="128" height="128" alt=""></span><span class="dock-label">Início</span></a><a href="#projetos" aria-current="location"><span class="dock-icon"><img src="asset-imagens-projetos.svg" width="128" height="128" alt=""></span><span class="dock-label">Projetos</span></a><a href="#skills"><span class="dock-icon"><img src="asset-imagens-skills.svg" width="128" height="128" alt=""></span><span class="dock-label">Skills</span></a><a href="sobre-mim/"><span class="dock-icon"><img src="asset-imagens-sobre-mim.svg" width="128" height="128" alt=""></span><span class="dock-label">Sobre mim</span></a><a href="#contato"><span class="dock-icon"><img src="asset-imagens-contato.svg" width="128" height="128" alt=""></span><span class="dock-label">Contato</span></a></nav><script>(()=>{
+ const dialog=document.querySelector('#contact-dialog'),trigger=document.querySelector('[data-contact-open]');
+ if(!dialog||!trigger||typeof dialog.showModal!=='function')return;
+ const form=dialog.querySelector('.contact-form'),close=dialog.querySelector('.contact-close');
+ const copy=dialog.querySelector('.contact-copy-email'),status=dialog.querySelector('.contact-copy-status');
+ const address=copy.querySelector('.contact-email-address');
+ copy.addEventListener('click',async()=>{
+  const email=address.textContent.trim();
+  status.textContent='';
+  let copied=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(email);copied=true;}}catch{}
+  if(!copied){
+   const field=document.createElement('textarea');field.value=email;field.setAttribute('readonly','');field.setAttribute('aria-hidden','true');field.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';dialog.appendChild(field);field.select();
+   try{copied=document.execCommand('copy');}catch{}finally{field.remove();copy.focus({preventScroll:true});}
+  }
+  copy.dataset.copied=String(copied);
+  status.classList.toggle('is-copy-error',!copied);
+  status.textContent=copied?'E-mail copiado.':'Endereço selecionado. Use o comando de copiar.';
+  if(!copied){
+   const range=document.createRange();
+   range.selectNodeContents(address);
+   const selection=window.getSelection();
+   selection.removeAllRanges();
+   selection.addRange(range);
+  }
+ });
+ let previousOverflow='';
+ trigger.addEventListener('click',()=>{
+  previousOverflow=document.documentElement.style.overflow;
+  delete copy.dataset.copied;
+  status.textContent='';
+  status.classList.remove('is-copy-error');
+  dialog.showModal();
+  document.documentElement.style.overflow='hidden';
+ });
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
+ dialog.addEventListener('close',()=>{document.documentElement.style.overflow=previousOverflow;trigger.focus({preventScroll:true});});
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const name=form.elements.namedItem('name'),email=form.elements.namedItem('email'),message=form.elements.namedItem('message');
+  for(const field of [name,message]){field.setCustomValidity(field.value.trim()?'':'Preencha este campo.');if(!field.reportValidity())return;}
+  const subject='Contato pelo portfólio • '+name.value.trim();
+  const body=message.value.trim()+'\n\n'+name.value.trim()+'\n'+email.value.trim();
+  window.location.href='mailto:vivianeambrosio99@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ });
+ form.addEventListener('input',event=>{if(typeof event.target.setCustomValidity==='function')event.target.setCustomValidity('');});
+ trigger.hidden=false;
+})();
+</script><div class="scroll-progress" aria-hidden="true" hidden>
+ <div class="scroll-progress-shape">
+  <svg viewBox="0 0 40 40" fill="none" stroke-width="3">
+   <circle class="scroll-progress-track" cx="20" cy="20" r="17"/>
+   <circle class="scroll-progress-arc" cx="20" cy="20" r="17" pathLength="1" stroke-linecap="round"/>
+  </svg>
+ </div>
+</div><script>(()=>{
+ const ring=document.querySelector('.scroll-progress');
+ const button=document.querySelector('[data-contact-open]');
+ if(!ring||!button||button.hidden)return;
+
+ const root=document.documentElement;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp=value=>Math.min(1,Math.max(0,value));
+ const mix=(from,to,amount)=>from+(to-from)*amount;
+ let frame=0;
+ let morph;
+ ring.hidden=false;
+
+ function draw(){
+  frame=0;
+  const start=ring.getBoundingClientRect();
+  const destination=button.getBoundingClientRect();
+  const scroll=Math.max(0,window.scrollY);
+  const maxScroll=Math.max(0,root.scrollHeight-innerHeight);
+  const bottomRoom=Math.max(80,innerHeight-start.bottom+16);
+  const end=Math.max(0,Math.min(maxScroll,scroll+destination.bottom-innerHeight+bottomRoom));
+  const beginning=Math.max(0,end-132);
+  const target=scroll>=end-.5?1:clamp((scroll-beginning)/Math.max(1,end-beginning));
+  const progress=clamp(scroll/Math.max(1,beginning));
+  // Suaviza também saltos grandes de rolagem, como a tecla End.
+  morph=reduced.matches||morph===undefined||Math.abs(target-morph)<.004?target:mix(morph,target,.22);
+  const arrived=morph===1;
+  const motion=reduced.matches?0:morph*morph*(3-2*morph);
+  const reveal=reduced.matches?1:clamp((morph-.72)/.28);
+
+  ring.style.setProperty('--progress-offset',1-progress);
+  ring.style.setProperty('--progress-x',`${(destination.left-start.left)*motion}px`);
+  ring.style.setProperty('--progress-y',`${(destination.top-start.top)*motion}px`);
+  ring.style.setProperty('--progress-width',`${mix(start.width,destination.width,motion)}px`);
+  ring.style.setProperty('--progress-height',`${mix(start.height,destination.height,motion)}px`);
+  ring.style.setProperty('--progress-radius',`${mix(start.width/2,12,motion)}px`);
+  ring.style.setProperty('--shape-opacity',reduced.matches?Number(!arrived):1-reveal);
+  ring.style.setProperty('--arc-opacity',1-clamp((motion-.12)/.55));
+  button.style.setProperty('--chat-reveal',reveal);
+  button.classList.toggle('progress-arrived',arrived||reduced.matches);
+  if(morph!==target)schedule();
+ }
+
+ function schedule(){
+  if(!frame)frame=requestAnimationFrame(draw);
+ }
+
+ draw();
+ button.classList.add('progress-linked');
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule,{passive:true});
+ addEventListener('pageshow',schedule);
+ reduced.addEventListener('change',schedule);
+ if('ResizeObserver' in window){
+  const observer=new ResizeObserver(schedule);
+  observer.observe(document.body);
+  observer.observe(button);
+ }
+})();
+</script><script>(()=>{
+ if(!('IntersectionObserver' in window))return;
+ const blocks=document.querySelectorAll('[data-case-reveal]');
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   entry.target.classList.add('case-entered');
+   observer.unobserve(entry.target);
+  }
+ },{threshold:.08,rootMargin:'0px 0px -24px 0px'});
+ document.body.classList.add('case-motion');
+ for(const block of blocks)observer.observe(block);
+})();
+
+(()=>{
+ const compare=document.querySelector('.case-compare');
+ if(!compare)return;
+
+ const slider=compare.querySelector('.case-compare-input');
+ const divider=compare.querySelector('.case-compare-divider');
+ const line=divider.querySelector('.case-compare-line');
+ const clip=divider.querySelector('clipPath path');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp=value=>Math.max(0,Math.min(1,value));
+ let width=0;
+ let height=0;
+ let position=.5;
+ let target=.5;
+ let edge=.5;
+ let velocity=0;
+ let edgeVelocity=0;
+ let frame=0;
+ let previousTime=0;
+ let pointer=null;
+ let sampleX=0;
+ let sampleTime=0;
+ let dragSpeed=0;
+
+ function draw(){
+  const endpoint=edge*width;
+  const control=(2*position-edge)*width;
+  const curve=`M ${endpoint} 0 Q ${control} ${height/2} ${endpoint} ${height}`;
+  line.setAttribute('d',curve);
+  clip.setAttribute('d',`M 0 0 L ${endpoint} 0 Q ${control} ${height/2} ${endpoint} ${height} H 0 Z`);
+  compare.style.setProperty('--compare-position',`${position*100}%`);
+  slider.value=String(Math.round(position*100));
+  slider.setAttribute('aria-valuetext',`Antes ${Math.round(position*100)}%, depois ${Math.round((1-position)*100)}%`);
+ }
+
+ function animate(time){
+  const dt=Math.min(2,Math.max(.1,(time-previousTime)/16.667));
+  previousTime=time;
+  if(pointer===null){
+   velocity=(velocity+(target-position)*.18*dt)*Math.pow(.7,dt);
+   position=clamp(position+velocity*dt);
+  }
+  edgeVelocity=(edgeVelocity+(position-edge)*.16*dt)*Math.pow(.66,dt);
+  edge=clamp(edge+edgeVelocity*dt);
+  draw();
+  if(Math.abs(target-position)+Math.abs(position-edge)+Math.abs(velocity)+Math.abs(edgeVelocity)>.00015){
+   frame=requestAnimationFrame(animate);
+  }else{
+   frame=0;
+   position=edge=target;
+   velocity=edgeVelocity=0;
+   draw();
+  }
+ }
+
+ function schedule(){
+  if(reduced.matches){
+   cancelAnimationFrame(frame);
+   frame=0;
+   position=edge=target;
+   velocity=edgeVelocity=0;
+   draw();
+  }else if(!frame){
+   previousTime=performance.now();
+   frame=requestAnimationFrame(animate);
+  }
+ }
+
+ function layout(){
+  width=compare.clientWidth;
+  height=compare.clientHeight;
+  divider.setAttribute('viewBox',`0 0 ${width} ${height}`);
+  draw();
+ }
+
+ function pointerPosition(event){
+  const bounds=compare.getBoundingClientRect();
+  return clamp((event.clientX-bounds.left-compare.clientLeft)/width);
+ }
+
+ slider.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  event.preventDefault();
+  slider.focus({preventScroll:true});
+  slider.setPointerCapture(event.pointerId);
+  pointer=event.pointerId;
+  position=target=sampleX=pointerPosition(event);
+  sampleTime=event.timeStamp;
+  velocity=dragSpeed=0;
+  draw();
+  schedule();
+ });
+ slider.addEventListener('pointermove',event=>{
+  if(event.pointerId!==pointer)return;
+  position=target=pointerPosition(event);
+  const elapsed=Math.max(1,event.timeStamp-sampleTime);
+  dragSpeed=.65*(position-sampleX)*width/elapsed+.35*dragSpeed;
+  sampleX=position;
+  sampleTime=event.timeStamp;
+  draw();
+  schedule();
+ });
+
+ function finish(event,cancelled){
+  if(event.pointerId!==pointer)return;
+  pointer=null;
+  if(slider.hasPointerCapture(event.pointerId))slider.releasePointerCapture(event.pointerId);
+  const flick=!cancelled&&!reduced.matches&&event.timeStamp-sampleTime<100&&Math.abs(dragSpeed)>.55;
+  target=flick?Number(dragSpeed>0):position;
+  dragSpeed=0;
+  schedule();
+ }
+ slider.addEventListener('pointerup',event=>finish(event,false));
+ slider.addEventListener('pointercancel',event=>finish(event,true));
+ slider.addEventListener('lostpointercapture',event=>finish(event,true));
+ slider.addEventListener('input',()=>{
+  position=target=Number(slider.value)/100;
+  velocity=0;
+  draw();
+  schedule();
+ });
+ reduced.addEventListener('change',schedule);
+
+ slider.hidden=false;
+ compare.classList.add('is-ready');
+ layout();
+ if('ResizeObserver' in window)new ResizeObserver(layout).observe(compare);
+ else addEventListener('resize',layout,{passive:true});
+})();
+</script><script>(()=>{
+ const splash=document.querySelector('.soma-splash');
+ const button=document.querySelector('.soma-motion-control');
+ if(!splash||!button)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let inView=false,userPaused=false;
+ function update(){
+  splash.classList.toggle('has-motion',!reduce.matches);
+  splash.classList.toggle('is-running',inView&&!document.hidden&&!userPaused&&!reduce.matches);
+  button.setAttribute('aria-pressed',String(userPaused));
+  const label=userPaused?'Retomar animação':'Pausar animação';
+  button.setAttribute('aria-label',label);
+  const tip=button.querySelector('.soma-control-tip');
+  if(tip)tip.textContent=label;
+ }
+ button.addEventListener('click',()=>{userPaused=!userPaused;update();});
+ document.addEventListener('visibilitychange',update);
+ reduce.addEventListener('change',update);
+ if('IntersectionObserver' in window){new IntersectionObserver(entries=>{inView=entries.some(e=>e.isIntersecting);update();},{threshold:.2}).observe(splash);}else{inView=true;}
+ update();
+})();
+</script><script src="navigation.js" defer></script></body></html>{% endraw %}
