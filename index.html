@@ -830,7 +830,7 @@ html{scroll-padding-bottom:120px}
  .collab-lime{top:calc(50% + 115px)}
 }
 @media(max-height:500px) and (min-width:651px) and (max-width:1100px){.hero>.hero-stage{min-height:560px}}
-</style><link rel="canonical" href="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/"><meta property="og:url" content="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/"><meta property="og:image" content="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/social-preview.png"><meta property="og:image:width" content="947"><meta property="og:image:height" content="502"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Viviane Ambrosio, UX/UI Designer: retrato com blazer rosa e apresentação profissional."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/social-preview.png"><style>.project-stack .folder:nth-child(5){z-index:5}</style></head><body>
+</style><link rel="canonical" href="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/"><meta property="og:url" content="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/"><meta property="og:image" content="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/social-preview.png"><meta property="og:image:width" content="947"><meta property="og:image:height" content="502"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Viviane Ambrosio, UX/UI Designer: retrato com blazer rosa e apresentação profissional."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vivianeambrosioo.github.io/portfolio-viviane-ambrosio/social-preview.png"><style>.project-stack .folder:nth-child(5){z-index:5}</style><style>.project-stack .folders>.folder{z-index:auto}</style></head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <main id="conteudo">
@@ -1101,7 +1101,7 @@ html{scroll-padding-bottom:120px}
 </script><script>(()=>{
  const cards=[...document.querySelectorAll('.project-stack .folder')];if(!cards.length)return;
  let frame=0;
- function measure(){frame=0;const base=innerWidth<=650?16:24;cards.forEach((card,index)=>{const top=Math.min(base+index*6,innerHeight-card.offsetHeight-140);card.style.setProperty('--stack-top',top+'px');});}
+ function measure(){frame=0;const base=innerWidth<=650?16:24;cards.forEach((card,index)=>{const top=Math.min(base+index*6,innerHeight-card.offsetHeight-140);card.style.setProperty('--stack-top',top+'px');card.style.zIndex=String(index+1);});}
  function schedule(){if(!frame)frame=requestAnimationFrame(measure);}
  addEventListener('resize',schedule,{passive:true});
  if('ResizeObserver' in window){const observer=new ResizeObserver(schedule);cards.forEach(card=>observer.observe(card));}
@@ -1358,3 +1358,4 @@ html{scroll-padding-bottom:120px}
  }
 })();
 </script><script src="navigation.js" defer></script></body></html>
+
